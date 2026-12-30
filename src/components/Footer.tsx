@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { Logo } from "@/components/Logo";
 
 export function Footer() {
   return (
@@ -7,14 +8,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <div className="grid gap-8 md:grid-cols-3">
           <div>
-            <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500 font-black text-slate-950">
-                GF
-              </div>
-              <span className="text-lg font-bold text-white">
-                {SITE_CONFIG.name}
-              </span>
-            </div>
+            <Logo size="sm" />
             <p className="mt-3 text-sm leading-relaxed text-slate-400">
               {SITE_CONFIG.description}
             </p>
@@ -38,6 +32,11 @@ export function Footer() {
               <li>
                 <Link href="/klasemen" className="hover:text-emerald-400 transition-colors">
                   Klasemen Liga
+                </Link>
+              </li>
+              <li>
+                <Link href="/statistik" className="hover:text-emerald-400 transition-colors">
+                  Statistik Pengunjung &amp; Monetisasi
                 </Link>
               </li>
             </ul>
