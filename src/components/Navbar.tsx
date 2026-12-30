@@ -21,14 +21,14 @@ export function Navbar() {
     <header className="sticky top-0 z-50 w-full shadow-md">
       {/* Main Bold Navy Top Bar (Original SisiLapangan identity) */}
       <div className="w-full bg-gradient-to-r from-[#0b132b] via-[#101c3a] to-[#0b132b] text-white">
-        <div className="flex w-full items-center justify-between gap-4 px-4 py-3.5 sm:px-8">
+        <div className="flex w-full items-center justify-between gap-2 sm:gap-4 px-3 py-3 sm:px-8 sm:py-3.5">
           {/* Clean Editorial Wordmark (No icon box) */}
-          <Link href="/" className="shrink-0 group">
+          <Link href="/" className="shrink-0 group min-w-0">
             <div className="flex items-baseline leading-none">
-              <span className="text-xl sm:text-2xl font-black tracking-tight text-white">
+              <span className="text-lg sm:text-2xl font-black tracking-tight text-white">
                 SISI
               </span>
-              <span className="text-xl sm:text-2xl font-black tracking-tight text-red-500">
+              <span className="text-lg sm:text-2xl font-black tracking-tight text-red-500">
                 LAPANGAN
               </span>
               <span className="ml-1 inline-block h-1.5 w-1.5 rounded-full bg-amber-400" />
@@ -62,24 +62,26 @@ export function Navbar() {
           </form>
 
           {/* Right Quick Actions */}
-          <div className="flex items-center gap-2 text-xs font-bold shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-bold shrink-0">
             <Link
               href="/live"
-              className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-2 text-white hover:bg-white/20 transition-colors"
+              className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-white hover:bg-white/20 transition-colors"
             >
               <Radio className="h-3.5 w-3.5 text-rose-400 animate-pulse" />
               <span>LIVE</span>
             </Link>
             <Link
               href="/klasemen"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-2 text-white hover:bg-white/20 transition-colors"
+              aria-label="Klasemen"
+              className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-white hover:bg-white/20 transition-colors"
             >
               <Trophy className="h-3.5 w-3.5 text-amber-400" />
-              <span>Klasemen</span>
+              <span className="hidden sm:inline">Klasemen</span>
             </Link>
             <Link
               href="/live#nonton-resmi"
-              className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-3.5 py-2 text-slate-950 hover:bg-amber-300 transition-colors"
+              aria-label="Siaran Resmi"
+              className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-slate-950 hover:bg-amber-300 transition-colors"
             >
               <Tv className="h-3.5 w-3.5" />
               <span className="hidden lg:inline">Siaran Resmi</span>

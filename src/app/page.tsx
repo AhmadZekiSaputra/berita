@@ -54,7 +54,7 @@ async function HomeContent() {
   });
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 space-y-7">
+    <div className="mx-auto w-full max-w-7xl px-3 py-4 sm:px-6 sm:py-5 space-y-5 sm:space-y-7 overflow-x-hidden">
       {/* Breaking News Rotating Ticker */}
       <BreakingTicker
         items={articles.slice(0, 10).map((a) => ({
@@ -69,62 +69,62 @@ async function HomeContent() {
 
       {/* Dramatic Editorial Hero Section */}
       {heroArticle && (
-        <section className="grid gap-5 lg:grid-cols-12">
+        <section className="grid gap-4 sm:gap-5 lg:grid-cols-12">
           <Link
             href={`/berita/${heroArticle.slug}`}
-            className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 lg:col-span-7 min-h-[380px] flex flex-col justify-end shadow-md"
+            className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 lg:col-span-7 min-h-[260px] sm:min-h-[380px] flex flex-col justify-end shadow-md min-w-0"
           >
             <img
               src={heroArticle.image}
               alt={heroArticle.title}
               className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/55 to-transparent" />
-            <div className="relative p-6 sm:p-7">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold mb-2.5">
-                <span className="inline-flex items-center gap-1 rounded-full bg-red-600 px-3 py-0.5 text-white font-bold shadow-sm">
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent" />
+            <div className="relative p-4 sm:p-7">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-semibold mb-2">
+                <span className="inline-flex items-center gap-1 rounded-full bg-red-600 px-2.5 py-0.5 text-white font-bold shadow-sm">
                   <Flame className="h-3.5 w-3.5" /> HANGAT • {heroArticle.category}
                 </span>
                 <span className="text-slate-200">{heroArticle.source}</span>
-                <span className="text-slate-400">•</span>
+                <span className="hidden sm:inline text-slate-400">•</span>
                 <span className="text-amber-300">
                   {formatDateId(heroArticle.publishedAt)}
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight group-hover:text-amber-300 transition-colors">
+              <h1 className="text-xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight group-hover:text-amber-300 transition-colors">
                 {heroArticle.title}
               </h1>
-              <p className="mt-2.5 line-clamp-2 text-sm sm:text-base text-slate-200 leading-relaxed">
+              <p className="mt-2 line-clamp-2 text-xs sm:text-base text-slate-200 leading-relaxed">
                 {heroArticle.summary}
               </p>
             </div>
           </Link>
 
-          <div className="flex flex-col justify-between gap-3.5 lg:col-span-5">
+          <div className="flex flex-col justify-between gap-3 sm:gap-3.5 lg:col-span-5 min-w-0">
             {sideHeadlines.map((item) => (
               <Link
                 key={item.slug}
                 href={`/berita/${item.slug}`}
-                className="group flex gap-3.5 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs hover:border-red-400 hover:shadow-md transition-all"
+                className="group flex gap-3 rounded-2xl border border-slate-200 bg-white p-3 sm:p-3.5 shadow-xs hover:border-red-400 hover:shadow-md transition-all min-w-0"
               >
                 <img
                   src={item.image}
                   alt={item.title}
-                  className="h-24 w-28 sm:h-28 sm:w-32 shrink-0 rounded-xl object-cover bg-slate-100"
+                  className="h-20 w-24 sm:h-28 sm:w-32 shrink-0 rounded-xl object-cover bg-slate-100"
                 />
-                <div className="flex flex-col justify-between">
-                  <div>
+                <div className="flex flex-col justify-between min-w-0 flex-1">
+                  <div className="min-w-0">
                     <span className="inline-block rounded bg-red-50 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-red-600">
                       {item.category}
                     </span>
-                    <h2 className="mt-1.5 line-clamp-2 text-sm sm:text-base font-bold text-slate-900 group-hover:text-red-600 transition-colors leading-snug">
+                    <h2 className="mt-1 line-clamp-2 text-xs sm:text-base font-bold text-slate-900 group-hover:text-red-600 transition-colors leading-snug">
                       {item.title}
                     </h2>
                   </div>
-                  <div className="flex items-center gap-2 text-[11px] text-slate-500">
-                    <span className="font-semibold text-slate-600">{item.source}</span>
+                  <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] sm:text-[11px] text-slate-500">
+                    <span className="font-semibold text-slate-600 truncate max-w-[110px] sm:max-w-none">{item.source}</span>
                     <span>•</span>
-                    <span>{formatDateId(item.publishedAt)}</span>
+                    <span className="truncate">{formatDateId(item.publishedAt)}</span>
                   </div>
                 </div>
               </Link>
@@ -177,8 +177,8 @@ async function HomeContent() {
       <AdSlot slotName="home-top-banner" format="horizontal" />
 
       {/* Main Content + Sidebar */}
-      <section className="grid gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-8 space-y-8">
+      <section className="grid gap-6 lg:gap-8 lg:grid-cols-12">
+        <div className="lg:col-span-8 space-y-8 min-w-0">
           {/* Unified All-Sports World News Grid */}
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b-2 border-red-600 pb-2.5">
@@ -242,14 +242,14 @@ async function HomeContent() {
                   <Link
                     key={article.slug}
                     href={`/berita/${article.slug}`}
-                    className="group flex gap-4 py-4"
+                    className="group flex gap-3 sm:gap-4 py-3.5 sm:py-4 min-w-0"
                   >
                     <img
                       src={article.image}
                       alt={article.title}
-                      className="h-20 w-28 sm:h-24 sm:w-36 shrink-0 rounded-xl object-cover bg-slate-100"
+                      className="h-20 w-24 sm:h-24 sm:w-36 shrink-0 rounded-xl object-cover bg-slate-100"
                     />
-                    <div className="flex flex-1 flex-col justify-between">
+                    <div className="flex flex-1 flex-col justify-between min-w-0">
                       <div>
                         <div className="flex items-center gap-2 text-[10px] font-extrabold uppercase">
                           <span className="text-red-600">{article.category}</span>
@@ -273,7 +273,7 @@ async function HomeContent() {
         </div>
 
         {/* Right Sidebar */}
-        <aside className="lg:col-span-4 space-y-6">
+        <aside className="lg:col-span-4 space-y-6 min-w-0">
           {/* Terpopuler #1-#5 */}
           {trending.length > 0 && (
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">

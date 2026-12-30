@@ -42,40 +42,40 @@ async function MatchContent({
           </span>
         </div>
 
-        <div className="grid grid-cols-3 items-center gap-4 text-center">
-          <div>
-            <div className="mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-2xl border border-slate-200 bg-slate-100 text-lg font-black text-slate-900">
+        <div className="grid grid-cols-3 items-center gap-2 sm:gap-4 text-center">
+          <div className="min-w-0">
+            <div className="mx-auto mb-2 flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-xl sm:rounded-2xl border border-slate-200 bg-slate-100 text-sm sm:text-lg font-black text-slate-900">
               {match.homeShort}
             </div>
-            <h1 className="text-base sm:text-xl font-extrabold text-slate-900">
+            <h1 className="truncate text-xs sm:text-xl font-extrabold text-slate-900">
               {match.homeTeam}
             </h1>
-            <span className="text-[11px] text-slate-500">Tuan Rumah</span>
+            <span className="text-[10px] sm:text-[11px] text-slate-500">Tuan Rumah</span>
           </div>
 
           <div>
             {isLive ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-red-50 border border-red-200 px-3 py-1 text-xs font-bold text-red-600 mb-2">
-                <Radio className="h-3.5 w-3.5 animate-pulse" /> LIVE {match.minute}
+              <span className="inline-flex items-center gap-1 rounded-full bg-red-50 border border-red-200 px-2 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-xs font-bold text-red-600 mb-1.5 sm:mb-2">
+                <Radio className="h-3 w-3 animate-pulse" /> LIVE {match.minute}
               </span>
             ) : (
-              <span className="inline-block rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700 mb-2">
+              <span className="inline-block rounded-full bg-slate-100 px-2 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-xs font-bold text-slate-700 mb-1.5 sm:mb-2">
                 {match.status === "FINISHED" ? "FULL TIME" : match.kickoff}
               </span>
             )}
-            <div className="font-mono text-4xl sm:text-5xl font-black tracking-tight text-slate-900">
+            <div className="font-mono text-2xl sm:text-5xl font-black tracking-tight text-slate-900">
               {match.homeScore ?? "-"} : {match.awayScore ?? "-"}
             </div>
           </div>
 
-          <div>
-            <div className="mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-2xl border border-slate-200 bg-slate-100 text-lg font-black text-slate-900">
+          <div className="min-w-0">
+            <div className="mx-auto mb-2 flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-xl sm:rounded-2xl border border-slate-200 bg-slate-100 text-sm sm:text-lg font-black text-slate-900">
               {match.awayShort}
             </div>
-            <h2 className="text-base sm:text-xl font-extrabold text-slate-900">
+            <h2 className="truncate text-xs sm:text-xl font-extrabold text-slate-900">
               {match.awayTeam}
             </h2>
-            <span className="text-[11px] text-slate-500">Tamu</span>
+            <span className="text-[10px] sm:text-[11px] text-slate-500">Tamu</span>
           </div>
         </div>
 

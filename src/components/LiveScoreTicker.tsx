@@ -82,14 +82,14 @@ export function LiveScoreTicker({
           </span>
         </div>
 
-        <div className="flex items-center gap-1.5">
-          <div className="hidden sm:flex items-center rounded-lg bg-slate-100 p-0.5 text-[11px] font-bold">
+        <div className="flex w-full sm:w-auto items-center justify-between sm:justify-end gap-1.5 overflow-x-auto pb-0.5 sm:pb-0">
+          <div className="flex items-center rounded-lg bg-slate-100 p-0.5 text-[10px] sm:text-[11px] font-bold shrink-0">
             {tabs.map((t) => (
               <button
                 key={t.key}
                 type="button"
                 onClick={() => setFilter(t.key)}
-                className={`rounded-md px-2.5 py-1 transition-colors cursor-pointer ${
+                className={`rounded-md px-2 sm:px-2.5 py-1 transition-colors cursor-pointer whitespace-nowrap ${
                   filter === t.key
                     ? "bg-red-600 text-white shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
