@@ -5,8 +5,8 @@ import { ViewCounter } from "@/components/ViewCounter";
 
 export function Footer() {
   return (
-    <footer className="mt-16 border-t border-slate-200 bg-white text-slate-600">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+    <footer className="mt-16 border-t border-slate-200 bg-white text-slate-600 w-full">
+      <div className="w-full px-4 py-10 sm:px-8 lg:px-12">
         <div className="grid gap-8 md:grid-cols-4">
           <div className="md:col-span-2">
             <Logo size="sm" />

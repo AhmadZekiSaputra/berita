@@ -6,6 +6,8 @@ import { getArticleBySlug, getFootballNews } from "@/lib/news";
 import { AdSlot } from "@/components/AdSlot";
 import { AffiliateGear } from "@/components/AffiliateGear";
 import { ShareBar } from "@/components/ShareBar";
+import { ReadingProgress } from "@/components/ReadingProgress";
+import { ArticleBody } from "@/components/ArticleBody";
 
 async function ArticleContent({
   params,
@@ -26,6 +28,7 @@ async function ArticleContent({
 
   return (
     <div className="grid gap-8 lg:grid-cols-12">
+      <ReadingProgress />
       <article className="lg:col-span-8 space-y-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs">
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-2.5 text-xs">
@@ -56,14 +59,7 @@ async function ArticleContent({
 
         <AdSlot slotName="article-top" format="horizontal" />
 
-        <div className="space-y-4 text-base leading-relaxed text-slate-700">
-          <p className="font-semibold text-slate-900">{article.summary}</p>
-          {article.content.split("\n\n").map((paragraph, index) => (
-            <p key={index} className="text-slate-700">
-              {paragraph}
-            </p>
-          ))}
-        </div>
+        <ArticleBody summary={article.summary} content={article.content} />
 
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs text-slate-600">
