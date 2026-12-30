@@ -33,6 +33,9 @@ export const metadata: Metadata = {
     "live score bola",
     "jadwal siaran resmi",
   ],
+  other: {
+    "google-adsense-account": "ca-pub-9742730268743596",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

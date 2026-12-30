@@ -17,7 +17,8 @@ export const SITE_CONFIG = {
     "Portal berita olahraga terlengkap dari seluruh dunia yang terupdate otomatis: Sepakbola, Bulutangkis, MotoGP, Formula 1, Basket, Tenis, live score real-time, dan jadwal siaran resmi.",
   domain: "https://lagakini.vercel.app",
   email: "redaksi@lagakini.example.com",
-  adsenseClient: process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "",
+  adsenseClient:
+    process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "ca-pub-9742730268743596",
   rssFeeds: [
     {
       name: "Detik Sepakbola",
