@@ -44,15 +44,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="id"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#f1f5f9] text-slate-900">
+      <head>
         {SITE_CONFIG.adsenseClient && (
-          <Script
+          <script
             async
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE_CONFIG.adsenseClient}`}
             crossOrigin="anonymous"
-            strategy="afterInteractive"
           />
         )}
+      </head>
+      <body className="min-h-full flex flex-col bg-[#f1f5f9] text-slate-900">
         {process.env.NEXT_PUBLIC_GA_ID && (
           <>
             <Script
