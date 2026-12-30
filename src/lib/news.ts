@@ -155,7 +155,7 @@ export async function getFootballNews(category?: string): Promise<NewsArticle[]>
       content:
         "Sistem tidak dapat menjangkau sumber RSS eksternal saat ini. Pastikan perangkat terhubung ke internet.",
       image: DEFAULT_IMAGES[0],
-      source: "Sistem LagaKini",
+      source: "Sistem SuduTribun",
       sourceUrl: SITE_CONFIG.domain,
       category: "Info",
       publishedAt: new Date().toISOString(),
