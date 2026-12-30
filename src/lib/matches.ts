@@ -60,13 +60,6 @@ export interface LeagueStandings {
 
 const LEAGUES = [
   {
-    slug: "idn.1",
-    name: "Liga 1 Indonesia",
-    code: "ID1",
-    stream: "Vidio / Indosiar",
-    streamUrl: "https://www.vidio.com/categories/sports",
-  },
-  {
     slug: "ksa.1",
     name: "Liga Arab (Saudi Pro League)",
     code: "KSA",
@@ -202,11 +195,20 @@ export async function getMatches(): Promise<FootballMatch[]> {
         if (!res.ok) return;
         const data = (await res.json()) as { events?: EspnEvent[] };
 
+        const MAX_PAST_AGE_MS = 14 * 24 * 60 * 60 * 1000; // 14 days
+        const nowMs = Date.now();
+
         (data.events || []).slice(0, 6).forEach((ev) => {
           const comp = ev.competitions?.[0];
           const home = comp?.competitors?.find((c) => c.homeAway === "home");
           const away = comp?.competitors?.find((c) => c.homeAway === "away");
           if (!home || !away || !ev.id) return;
+
+          const kickoffTimestamp = ev.date ? Date.parse(ev.date) || 0 : 0;
+          // Skip stale/outdated matches older than 14 days
+          if (kickoffTimestamp > 0 && nowMs - kickoffTimestamp > MAX_PAST_AGE_MS) {
+            return;
+          }
 
           const state = comp?.status?.type?.state;
           const status: MatchStatus =
@@ -224,8 +226,6 @@ export async function getMatches(): Promise<FootballMatch[]> {
           const getStat = (compObj: EspnCompetitor, statName: string) =>
             compObj.statistics?.find((s) => s.name === statName)
               ?.displayValue ?? "-";
-
-          const kickoffTimestamp = ev.date ? Date.parse(ev.date) || 0 : 0;
 
           results.push({
             id: `${league.code.toLowerCase()}-${ev.id}`,
