@@ -8,6 +8,11 @@ export const SITE_CONFIG = {
   adsenseClient: process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "",
   rssFeeds: [
     {
+      name: "Detik Sepakbola",
+      url: "https://sport.detik.com/sepakbola/rss",
+      category: "Nasional & Dunia",
+    },
+    {
       name: "BBC Sport Football",
       url: "https://feeds.bbci.co.uk/sport/football/rss.xml",
       category: "Internasional",
@@ -16,11 +21,6 @@ export const SITE_CONFIG = {
       name: "ESPN FC",
       url: "https://www.espn.com/espn/rss/soccer/news",
       category: "Liga Eropa",
-    },
-    {
-      name: "Antara Olahraga",
-      url: "https://www.antaranews.com/rss/olahraga.xml",
-      category: "Nasional & Dunia",
     },
   ],
   officialBroadcasters: [

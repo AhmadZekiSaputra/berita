@@ -1,5 +1,4 @@
 import Parser from "rss-parser";
-import { cacheLife } from "next/cache";
 import { SITE_CONFIG } from "./site-config";
 
 export interface NewsArticle {
@@ -25,7 +24,12 @@ type CustomItem = {
 };
 
 const parser = new Parser<Record<string, unknown>, CustomItem>({
-  timeout: 4500,
+  timeout: 6000,
+  headers: {
+    "User-Agent":
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    Accept: "application/rss+xml, application/xml, text/xml, */*",
+  },
   customFields: {
     item: ["media:content", "media:thumbnail", "content:encoded"],
   },
@@ -36,65 +40,6 @@ const DEFAULT_IMAGES = [
   "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1000&q=80",
   "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1000&q=80",
   "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=1000&q=80",
-];
-
-const FALLBACK_NEWS: NewsArticle[] = [
-  {
-    slug: "persiapan-timnas-indonesia-menatap-laga-kualifikasi-mendatang",
-    title: "Persiapan Timnas Indonesia Menatap Laga Kualifikasi Mendatang",
-    summary:
-      "Skuad Garuda menjalani pemusatan latihan intensif dengan fokus pada transisi cepat dan efektivitas penyelesaian akhir menjelang laga krusial.",
-    content:
-      "Timnas Indonesia terus mematangkan taktik permainan menjelang pertandingan kualifikasi mendatang. Pelatih menekankan pentingnya kedisiplinan lini pertahanan serta transisi cepat dari bertahan ke menyerang.\n\nBeberapa pemain yang berkarier di luar negeri dijadwalkan bergabung tepat waktu untuk memperkuat kedalaman skuad. Dukungan penuh suporter di stadion diharapkan menjadi tambahan motivasi bagi para pemain untuk mengamankan poin penuh.",
-    image: DEFAULT_IMAGES[0],
-    source: "Redaksi GolFeed",
-    sourceUrl: "https://golfeed.vercel.app",
-    category: "Timnas",
-    publishedAt: "2026-12-30T08:30:00Z",
-    readingTime: "3 menit baca",
-  },
-  {
-    slug: "persaingan-puncak-klasemen-liga-inggris-semakin-ketat",
-    title: "Persaingan Puncak Klasemen Liga Inggris Semakin Ketat di Akhir Tahun",
-    summary:
-      "Tiga klub papan atas hanya terpaut selisih poin tipis menjelang jadwal padat pergantian tahun.",
-    content:
-      "Persaingan memperebutkan posisi puncak klasemen Liga Inggris memasuki fase paling menegangkan. Jadwal pertandingan yang padat menuntut rotasi pemain yang cerdas dari setiap manajer.\n\nKedalaman bangku cadangan serta kebugaran pemain kunci menjadi faktor penentu siapa yang mampu menjaga konsistensi hingga paruh kedua musim.",
-    image: DEFAULT_IMAGES[1],
-    source: "Redaksi GolFeed",
-    sourceUrl: "https://golfeed.vercel.app",
-    category: "Liga Inggris",
-    publishedAt: "2026-12-30T07:15:00Z",
-    readingTime: "4 menit baca",
-  },
-  {
-    slug: "bursa-transfer-januari-klub-eropa-incar-striker-muda",
-    title: "Bursa Transfer Januari: Sejumlah Klub Eropa Mulai Incar Striker Muda",
-    summary:
-      "Menjelang dibukanya jendela transfer musim dingin, beberapa klub besar dikabarkan menyiapkan tawaran untuk memperkuat lini depan.",
-    content:
-      "Bursa transfer Januari selalu menjadi momen penting bagi klub-klub Eropa untuk menambal kekurangan skuad akibat cedera atau jadwal kompetisi yang padat.\n\nPenyerang muda dengan catatan gol impresif di liga domestik menjadi incaran utama, meski negosiasi diprediksi berjalan alot karena klub pemilik enggan melepas pemain andalan di tengah musim.",
-    image: DEFAULT_IMAGES[2],
-    source: "Redaksi GolFeed",
-    sourceUrl: "https://golfeed.vercel.app",
-    category: "Transfer",
-    publishedAt: "2026-12-30T06:00:00Z",
-    readingTime: "3 menit baca",
-  },
-  {
-    slug: "liga-1-indonesia-evaluasi-paruh-musim-dan-target-putaran-kedua",
-    title: "Liga 1 Indonesia: Evaluasi Paruh Musim dan Target Putaran Kedua",
-    summary:
-      "Klub-klub Liga 1 mulai melakukan evaluasi performa tim serta menyiapkan strategi baru menghadapi putaran kedua kompetisi.",
-    content:
-      "Kompetisi Liga 1 Indonesia menunjukkan persaingan yang merata di papan atas maupun papan tengah. Sejumlah pelatih memanfaatkan jeda pertandingan untuk memperbaiki organisasi pertahanan dan efektivitas bola mati.\n\nKehadiran pemain muda berbakat yang mendapat menit bermain reguler juga menjadi sorotan positif sepanjang musim ini.",
-    image: DEFAULT_IMAGES[3],
-    source: "Redaksi GolFeed",
-    sourceUrl: "https://golfeed.vercel.app",
-    category: "Liga 1",
-    publishedAt: "2026-12-30T05:10:00Z",
-    readingTime: "3 menit baca",
-  },
 ];
 
 function createSlug(text: string): string {
@@ -132,16 +77,13 @@ function extractImage(item: CustomItem, index: number): string {
 }
 
 export async function getFootballNews(): Promise<NewsArticle[]> {
-  "use cache";
-  cacheLife("minutes");
-
   const fetchedArticles: NewsArticle[] = [];
 
   await Promise.allSettled(
     SITE_CONFIG.rssFeeds.map(async (feedConfig) => {
       try {
         const feed = await parser.parseURL(feedConfig.url);
-        const items = (feed.items || []).slice(0, 6);
+        const items = (feed.items || []).slice(0, 8);
 
         items.forEach((item, idx) => {
           const title = item.title?.trim();
@@ -151,7 +93,9 @@ export async function getFootballNews(): Promise<NewsArticle[]> {
             item.contentSnippet || item["content:encoded"] || item.content || ""
           );
           const summary =
-            rawText.length > 180 ? `${rawText.slice(0, 177)}...` : rawText || title;
+            rawText.length > 180
+              ? `${rawText.slice(0, 177)}...`
+              : rawText || title;
           const slug = createSlug(title);
           if (!slug) return;
 
@@ -166,30 +110,52 @@ export async function getFootballNews(): Promise<NewsArticle[]> {
             source: feedConfig.name,
             sourceUrl: item.link || feedConfig.url,
             category: feedConfig.category,
-            publishedAt: item.isoDate || item.pubDate || new Date().toISOString(),
+            publishedAt:
+              item.isoDate || item.pubDate || new Date().toISOString(),
             readingTime: `${Math.max(2, Math.ceil((rawText.length || 300) / 500))} menit baca`,
           });
         });
       } catch {
-        // Skip unreachable RSS feed gracefully so the page never breaks
+        // Skip unreachable RSS feed gracefully
       }
     })
   );
 
-  const combined = [...fetchedArticles, ...FALLBACK_NEWS];
   const uniqueMap = new Map<string, NewsArticle>();
-  for (const article of combined) {
+  for (const article of fetchedArticles) {
     if (!uniqueMap.has(article.slug)) {
       uniqueMap.set(article.slug, article);
     }
   }
 
-  return Array.from(uniqueMap.values())
+  const sorted = Array.from(uniqueMap.values())
     .sort(
       (a, b) =>
         new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
     )
-    .slice(0, 18);
+    .slice(0, 20);
+
+  if (sorted.length > 0) {
+    return sorted;
+  }
+
+  // Emergency fallback only if all live RSS feeds fail (e.g. offline environment)
+  return [
+    {
+      slug: "feed-berita-sedang-memuat-ulang",
+      title: "Sinkronisasi Berita Bola Real-Time",
+      summary:
+        "Koneksi ke sumber RSS sedang dimuat ulang. Silakan refresh halaman beberapa saat lagi.",
+      content:
+        "Sistem tidak dapat menjangkau sumber RSS eksternal saat ini. Pastikan perangkat terhubung ke internet.",
+      image: DEFAULT_IMAGES[0],
+      source: "Sistem GolFeed",
+      sourceUrl: SITE_CONFIG.domain,
+      category: "Info",
+      publishedAt: new Date().toISOString(),
+      readingTime: "1 menit baca",
+    },
+  ];
 }
 
 export async function getArticleBySlug(

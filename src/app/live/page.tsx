@@ -1,4 +1,13 @@
-import { Radio, Calendar, CheckCircle2, Tv, ExternalLink, ShieldCheck } from "lucide-react";
+import { Suspense } from "react";
+import { connection } from "next/server";
+import {
+  Radio,
+  Calendar,
+  CheckCircle2,
+  Tv,
+  ExternalLink,
+  ShieldCheck,
+} from "lucide-react";
 import { getMatches } from "@/lib/matches";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { MatchCard } from "@/components/MatchCard";
@@ -10,27 +19,15 @@ export const metadata = {
     "Pantau skor langsung pertandingan sepak bola hari ini, jadwal kick-off, serta tautan resmi pemegang hak siar legal di Indonesia.",
 };
 
-export default async function LivePage() {
+async function LiveContent() {
+  await connection();
   const matches = await getMatches();
   const live = matches.filter((m) => m.status === "LIVE");
   const upcoming = matches.filter((m) => m.status === "UPCOMING");
   const finished = matches.filter((m) => m.status === "FINISHED");
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-10">
-      <div className="rounded-2xl border border-slate-800 bg-gradient-to-r from-[#131b29] to-[#0f172a] p-6 sm:p-8">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/15 px-3 py-1 text-xs font-bold text-rose-400">
-          <Radio className="h-3.5 w-3.5 animate-pulse" /> LIVE MATCH HUB
-        </span>
-        <h1 className="mt-3 text-2xl sm:text-3xl font-extrabold text-white">
-          Live Score, Jadwal &amp; Panduan Siaran Resmi
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm text-slate-300">
-          Klik pertandingan untuk membuka Live Match Center (statistik, komentar menit ke menit,
-          highlight resmi YouTube, dan link ke platform siaran resmi).
-        </p>
-      </div>
-
+    <>
       {/* Live Now */}
       <section className="space-y-4">
         <div className="flex items-center gap-2">
@@ -47,7 +44,7 @@ export default async function LivePage() {
           </div>
         ) : (
           <p className="rounded-xl border border-slate-800 bg-[#131b29] p-4 text-sm text-slate-400">
-            Saat ini belum ada pertandingan yang sedang berlangsung.
+            Saat ini belum ada pertandingan yang sedang berlangsung di liga utama.
           </p>
         )}
       </section>
@@ -83,6 +80,35 @@ export default async function LivePage() {
           ))}
         </div>
       </section>
+    </>
+  );
+}
+
+export default function LivePage() {
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-10">
+      <div className="rounded-2xl border border-slate-800 bg-gradient-to-r from-[#131b29] to-[#0f172a] p-6 sm:p-8">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/15 px-3 py-1 text-xs font-bold text-rose-400">
+          <Radio className="h-3.5 w-3.5 animate-pulse" /> LIVE MATCH HUB
+        </span>
+        <h1 className="mt-3 text-2xl sm:text-3xl font-extrabold text-white">
+          Live Score, Jadwal &amp; Panduan Siaran Resmi
+        </h1>
+        <p className="mt-2 max-w-2xl text-sm text-slate-300">
+          Data skor &amp; jadwal diperbarui secara real-time. Klik pertandingan
+          untuk membuka Live Match Center.
+        </p>
+      </div>
+
+      <Suspense
+        fallback={
+          <div className="rounded-2xl border border-slate-800 bg-[#131b29] p-8 text-center text-sm text-slate-400">
+            Memuat skor &amp; jadwal pertandingan real-time...
+          </div>
+        }
+      >
+        <LiveContent />
+      </Suspense>
 
       {/* Official Broadcasters */}
       <section

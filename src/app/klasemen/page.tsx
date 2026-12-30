@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { connection } from "next/server";
 import { Trophy } from "lucide-react";
 import { getStandings } from "@/lib/matches";
 import { AdSlot } from "@/components/AdSlot";
@@ -5,12 +7,70 @@ import { AdSlot } from "@/components/AdSlot";
 export const metadata = {
   title: "Klasemen Liga Sepak Bola Terkini",
   description:
-    "Update klasemen Liga Inggris (Premier League) dan Liga 1 Indonesia terbaru.",
+    "Update klasemen Liga Inggris (Premier League) dan La Liga terbaru secara real-time.",
 };
 
-export default async function KlasemenPage() {
+async function StandingsContent() {
+  await connection();
   const standings = await getStandings();
 
+  return (
+    <div className="grid gap-6 lg:grid-cols-2">
+      {standings.map((league) => (
+        <section
+          key={league.id}
+          className="rounded-2xl border border-slate-800 bg-[#131b29] p-5 overflow-x-auto"
+        >
+          <h2 className="text-lg font-bold text-white mb-4">{league.name}</h2>
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-slate-800 text-xs text-slate-400">
+                <th className="py-2 text-left">#</th>
+                <th className="py-2 text-left">Klub</th>
+                <th className="py-2 text-center">M</th>
+                <th className="py-2 text-center">W</th>
+                <th className="py-2 text-center">D</th>
+                <th className="py-2 text-center">L</th>
+                <th className="py-2 text-center">GD</th>
+                <th className="py-2 text-right">Poin</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-800/70">
+              {league.rows.map((row) => (
+                <tr key={row.team} className="text-slate-200">
+                  <td className="py-2.5 font-mono text-slate-400">{row.pos}</td>
+                  <td className="py-2.5 font-semibold text-white">
+                    {row.team}
+                  </td>
+                  <td className="py-2.5 text-center text-slate-400">
+                    {row.played}
+                  </td>
+                  <td className="py-2.5 text-center text-slate-400">
+                    {row.won}
+                  </td>
+                  <td className="py-2.5 text-center text-slate-400">
+                    {row.drawn}
+                  </td>
+                  <td className="py-2.5 text-center text-slate-400">
+                    {row.lost}
+                  </td>
+                  <td className="py-2.5 text-center font-mono text-slate-300">
+                    {row.gd}
+                  </td>
+                  <td className="py-2.5 text-right font-bold text-emerald-400">
+                    {row.points}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+export default function KlasemenPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 space-y-8">
       <div className="flex items-center gap-3">
@@ -22,55 +82,23 @@ export default async function KlasemenPage() {
             Klasemen Liga Terkini
           </h1>
           <p className="text-sm text-slate-400">
-            Posisi klub, jumlah pertandingan, selisih gol, dan perolehan poin.
+            Data klasemen real-time: posisi klub, jumlah pertandingan, selisih
+            gol, dan poin.
           </p>
         </div>
       </div>
 
       <AdSlot slotName="standings-top" format="horizontal" />
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        {standings.map((league) => (
-          <section
-            key={league.id}
-            className="rounded-2xl border border-slate-800 bg-[#131b29] p-5 overflow-x-auto"
-          >
-            <h2 className="text-lg font-bold text-white mb-4">{league.name}</h2>
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-slate-800 text-xs text-slate-400">
-                  <th className="py-2 text-left">#</th>
-                  <th className="py-2 text-left">Klub</th>
-                  <th className="py-2 text-center">M</th>
-                  <th className="py-2 text-center">W</th>
-                  <th className="py-2 text-center">D</th>
-                  <th className="py-2 text-center">L</th>
-                  <th className="py-2 text-center">GD</th>
-                  <th className="py-2 text-right">Poin</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-800/70">
-                {league.rows.map((row) => (
-                  <tr key={row.team} className="text-slate-200">
-                    <td className="py-2.5 font-mono text-slate-400">{row.pos}</td>
-                    <td className="py-2.5 font-semibold text-white">{row.team}</td>
-                    <td className="py-2.5 text-center text-slate-400">{row.played}</td>
-                    <td className="py-2.5 text-center text-slate-400">{row.won}</td>
-                    <td className="py-2.5 text-center text-slate-400">{row.drawn}</td>
-                    <td className="py-2.5 text-center text-slate-400">{row.lost}</td>
-                    <td className="py-2.5 text-center font-mono text-slate-300">
-                      {row.gd}
-                    </td>
-                    <td className="py-2.5 text-right font-bold text-emerald-400">
-                      {row.points}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </section>
-        ))}
-      </div>
+      <Suspense
+        fallback={
+          <div className="rounded-2xl border border-slate-800 bg-[#131b29] p-8 text-center text-sm text-slate-400">
+            Memuat klasemen liga terbaru...
+          </div>
+        }
+      >
+        <StandingsContent />
+      </Suspense>
     </div>
   );
 }
