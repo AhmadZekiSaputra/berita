@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import Link from "next/link";
-import { Flame, Clock } from "lucide-react";
-import { getFootballNews } from "@/lib/news";
+import { Flame, Clock, ArrowRight, TrendingUp } from "lucide-react";
+import { getFootballNews, type NewsArticle } from "@/lib/news";
 import { getMatches, getStandings } from "@/lib/matches";
 import { SPORT_CATEGORIES } from "@/lib/site-config";
 import { MatchCard } from "@/components/MatchCard";
@@ -29,6 +29,68 @@ function formatDateId(iso: string): string {
   }
 }
 
+function ChannelSection({
+  title,
+  categoryLink,
+  articles,
+  accentClass = "border-red-600",
+}: {
+  title: string;
+  categoryLink: string;
+  articles: NewsArticle[];
+  accentClass?: string;
+}) {
+  if (articles.length === 0) return null;
+
+  return (
+    <section className="space-y-4">
+      <div className={`flex items-center justify-between border-b-2 ${accentClass} pb-2`}>
+        <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
+          {title}
+        </h2>
+        <Link
+          href={categoryLink}
+          className="inline-flex items-center gap-1 text-xs font-bold text-red-600 hover:underline"
+        >
+          Selengkapnya <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {articles.slice(0, 3).map((article) => (
+          <Link
+            key={article.slug}
+            href={`/berita/${article.slug}`}
+            className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs hover:border-red-400 hover:shadow-md transition-all"
+          >
+            <div className="relative h-36 w-full overflow-hidden bg-slate-100">
+              <img
+                src={article.image}
+                alt={article.title}
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+              <span className="absolute left-2.5 top-2.5 rounded bg-red-600 px-2 py-0.5 text-[10px] font-extrabold uppercase text-white">
+                {article.category}
+              </span>
+            </div>
+            <div className="flex flex-1 flex-col justify-between p-3.5">
+              <h3 className="line-clamp-2 text-sm font-bold text-slate-900 group-hover:text-red-600 transition-colors leading-snug">
+                {article.title}
+              </h3>
+              <div className="mt-3 flex items-center justify-between text-[11px] text-slate-500">
+                <span className="truncate font-semibold text-slate-600 pr-2">
+                  {article.source}
+                </span>
+                <span className="shrink-0">{formatDateId(article.publishedAt)}</span>
+              </div>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 async function HomeContent({
   searchParams,
 }: {
@@ -37,7 +99,8 @@ async function HomeContent({
   await connection();
   const { kategori } = await searchParams;
   const activeCategory =
-    kategori && SPORT_CATEGORIES.includes(kategori as (typeof SPORT_CATEGORIES)[number])
+    kategori &&
+    SPORT_CATEGORIES.includes(kategori as (typeof SPORT_CATEGORIES)[number])
       ? kategori
       : "Semua";
 
@@ -50,7 +113,25 @@ async function HomeContent({
   const featuredMatches = matches.slice(0, 4);
   const heroArticle = articles[0];
   const sideHeadlines = articles.slice(1, 4);
-  const latestNews = articles.slice(4, 18);
+  const trending = articles.slice(4, 9);
+
+  // Sport-specific shelves (for the "Semua" magazine homepage)
+  const soccerNews = articles.filter((a) => a.category === "Sepakbola");
+  const racketNews = articles.filter(
+    (a) => a.category === "Bulutangkis" || a.category === "Tenis"
+  );
+  const motorsportNews = articles.filter(
+    (a) => a.category === "MotoGP" || a.category === "F1"
+  );
+  const basketWorldNews = articles.filter(
+    (a) =>
+      a.category === "Basket" ||
+      a.category === "Dunia" ||
+      a.category === "Ragam"
+  );
+
+  const latestFeed =
+    activeCategory === "Semua" ? articles.slice(4, 24) : articles.slice(4, 30);
 
   const todayLabel = new Date().toLocaleDateString("id-ID", {
     timeZone: "Asia/Jakarta",
@@ -64,7 +145,7 @@ async function HomeContent({
     <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 space-y-6">
       {/* Breaking News Rotating Ticker */}
       <BreakingTicker
-        items={articles.slice(0, 6).map((a) => ({
+        items={articles.slice(0, 8).map((a) => ({
           slug: a.slug,
           title: a.title,
           category: a.category,
@@ -78,7 +159,7 @@ async function HomeContent({
       {activeCategory !== "Semua" && (
         <div className="flex items-center justify-between rounded-xl border border-red-200 bg-red-50 px-4 py-2.5">
           <span className="text-sm font-bold text-red-700">
-            Menampilkan Berita: {activeCategory}
+            Menampilkan Berita: {activeCategory} ({articles.length} artikel)
           </span>
           <Link
             href="/"
@@ -89,12 +170,12 @@ async function HomeContent({
         </div>
       )}
 
-      {/* Hero Section: Berita Utama (ala Bola.com) */}
+      {/* Hero Bento Section (ala Bola.com) */}
       {heroArticle && (
         <section className="grid gap-5 lg:grid-cols-12">
           <Link
             href={`/berita/${heroArticle.slug}`}
-            className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 lg:col-span-7 min-h-[340px] flex flex-col justify-end shadow-sm"
+            className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 lg:col-span-7 min-h-[360px] flex flex-col justify-end shadow-sm"
           >
             <img
               src={heroArticle.image}
@@ -160,62 +241,126 @@ async function HomeContent({
 
       {/* Main Content + Sidebar */}
       <section className="grid gap-8 lg:grid-cols-12">
-        {/* Left: Latest Auto-Updated Multi-Sport News */}
-        <div className="lg:col-span-8 space-y-5">
-          <div className="flex items-center justify-between border-b-2 border-red-600 pb-2.5">
-            <h2 className="text-xl font-extrabold text-slate-900">
-              {activeCategory === "Semua"
-                ? "Berita Olahraga Terkini"
-                : `Berita ${activeCategory} Terkini`}
-            </h2>
-            <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-bold text-emerald-700">
-              Update Real-Time
-            </span>
-          </div>
+        <div className="lg:col-span-8 space-y-10">
+          {/* Sport Channel Shelves on "Semua" */}
+          {activeCategory === "Semua" && (
+            <>
+              <ChannelSection
+                title="Sepakbola Dunia & Nasional"
+                categoryLink="/?kategori=Sepakbola"
+                articles={soccerNews}
+                accentClass="border-red-600"
+              />
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            {latestNews.map((article) => (
-              <Link
-                key={article.slug}
-                href={`/berita/${article.slug}`}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs hover:border-red-400 hover:shadow-md transition-all"
-              >
-                <div className="relative h-44 w-full overflow-hidden bg-slate-100">
+              <ChannelSection
+                title="MotoGP & Formula 1"
+                categoryLink="/?kategori=MotoGP"
+                articles={motorsportNews}
+                accentClass="border-slate-900"
+              />
+
+              <ChannelSection
+                title="Bulutangkis & Tenis"
+                categoryLink="/?kategori=Bulutangkis"
+                articles={racketNews}
+                accentClass="border-emerald-600"
+              />
+
+              <ChannelSection
+                title="Basket & Olahraga Dunia"
+                categoryLink="/?kategori=Basket"
+                articles={basketWorldNews}
+                accentClass="border-amber-500"
+              />
+            </>
+          )}
+
+          {/* Dense Latest Feed */}
+          <div className="space-y-4">
+            <div className="flex items-center justify-between border-b-2 border-red-600 pb-2.5">
+              <h2 className="text-xl font-extrabold text-slate-900">
+                {activeCategory === "Semua"
+                  ? "Berita Olahraga Terbaru Lainnya"
+                  : `Semua Berita ${activeCategory}`}
+              </h2>
+              <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-bold text-emerald-700">
+                {articles.length} Berita Aktif
+              </span>
+            </div>
+
+            <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white px-4 shadow-xs">
+              {latestFeed.map((article) => (
+                <Link
+                  key={article.slug}
+                  href={`/berita/${article.slug}`}
+                  className="group flex gap-4 py-4 transition-colors"
+                >
                   <img
                     src={article.image}
                     alt={article.title}
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="h-24 w-32 sm:h-28 sm:w-40 shrink-0 rounded-xl object-cover bg-slate-100"
                   />
-                  <span className="absolute left-3 top-3 rounded-md bg-red-600 px-2.5 py-1 text-[10px] font-extrabold uppercase text-white shadow-xs">
-                    {article.category}
-                  </span>
-                </div>
-                <div className="flex flex-1 flex-col justify-between p-4">
-                  <div>
-                    <h3 className="line-clamp-2 text-base font-bold text-slate-900 group-hover:text-red-600 transition-colors">
-                      {article.title}
-                    </h3>
-                    <p className="mt-2 line-clamp-2 text-xs text-slate-600 leading-relaxed">
-                      {article.summary}
-                    </p>
-                  </div>
-                  <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-[11px] text-slate-500">
-                    <span className="font-semibold text-slate-700">
-                      {article.source}
-                    </span>
-                    <span className="inline-flex items-center gap-1">
+                  <div className="flex flex-1 flex-col justify-between">
+                    <div>
+                      <div className="flex items-center gap-2 text-[10px] font-extrabold uppercase">
+                        <span className="text-red-600">{article.category}</span>
+                        <span className="text-slate-300">•</span>
+                        <span className="text-slate-500">{article.source}</span>
+                      </div>
+                      <h3 className="mt-1 line-clamp-2 text-sm sm:text-base font-bold text-slate-900 group-hover:text-red-600 transition-colors">
+                        {article.title}
+                      </h3>
+                      <p className="mt-1 hidden sm:line-clamp-2 text-xs text-slate-600">
+                        {article.summary}
+                      </p>
+                    </div>
+                    <div className="mt-2 flex items-center gap-1 text-[11px] text-slate-500">
                       <Clock className="h-3 w-3" />{" "}
                       {formatDateId(article.publishedAt)}
-                    </span>
+                    </div>
                   </div>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
 
         {/* Right Sidebar */}
         <aside className="lg:col-span-4 space-y-6">
+          {/* Terpopuler #1-#5 (ala Bola.com) */}
+          {trending.length > 0 && (
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+              <div className="flex items-center gap-2 border-b-2 border-red-600 pb-2 mb-3">
+                <TrendingUp className="h-4 w-4 text-red-600" />
+                <h3 className="text-sm font-extrabold uppercase tracking-wider text-slate-900">
+                  Terpopuler
+                </h3>
+              </div>
+              <ol className="divide-y divide-slate-100">
+                {trending.map((item, idx) => (
+                  <li key={item.slug}>
+                    <Link
+                      href={`/berita/${item.slug}`}
+                      className="group flex items-start gap-3 py-2.5"
+                    >
+                      <span className="font-mono text-2xl font-black leading-none text-red-600/80 w-6 shrink-0">
+                        {idx + 1}
+                      </span>
+                      <div>
+                        <span className="text-[10px] font-bold uppercase text-slate-400">
+                          {item.category}
+                        </span>
+                        <h4 className="line-clamp-2 text-xs font-bold text-slate-900 group-hover:text-red-600 transition-colors leading-snug">
+                          {item.title}
+                        </h4>
+                      </div>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+
           <div className="space-y-3">
             <div className="flex items-center justify-between border-b-2 border-slate-900 pb-2">
               <h3 className="text-base font-extrabold text-slate-900">
@@ -236,7 +381,6 @@ async function HomeContent({
           </div>
 
           <StandingsTabs standings={standings} />
-
           <AffiliateGear />
           <AdSlot slotName="sidebar-rectangle" format="rectangle" />
         </aside>
@@ -254,7 +398,7 @@ export default function HomePage({
     <Suspense
       fallback={
         <div className="mx-auto max-w-7xl px-4 py-12 text-center text-sm text-slate-500">
-          Memuat berita olahraga &amp; skor real-time...
+          Memuat berita olahraga dunia &amp; skor real-time...
         </div>
       }
     >

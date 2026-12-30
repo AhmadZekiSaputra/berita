@@ -90,7 +90,7 @@ export async function getFootballNews(category?: string): Promise<NewsArticle[]>
     feedsToFetch.map(async (feedConfig) => {
       try {
         const feed = await parser.parseURL(feedConfig.url);
-        const items = (feed.items || []).slice(0, 10);
+        const items = (feed.items || []).slice(0, 12);
 
         items.forEach((item, idx) => {
           const title = item.title?.trim();
@@ -140,7 +140,7 @@ export async function getFootballNews(category?: string): Promise<NewsArticle[]>
       (a, b) =>
         new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
     )
-    .slice(0, 36);
+    .slice(0, 80);
 
   if (sorted.length > 0) {
     return sorted;
@@ -155,7 +155,7 @@ export async function getFootballNews(category?: string): Promise<NewsArticle[]>
       content:
         "Sistem tidak dapat menjangkau sumber RSS eksternal saat ini. Pastikan perangkat terhubung ke internet.",
       image: DEFAULT_IMAGES[0],
-      source: "Sistem ArenaSkor",
+      source: "Sistem LagaKini",
       sourceUrl: SITE_CONFIG.domain,
       category: "Info",
       publishedAt: new Date().toISOString(),

@@ -20,36 +20,34 @@ export function Logo({ showTagline = false, size = "md" }: LogoProps) {
           className="h-full w-full"
           aria-hidden="true"
         >
-          {/* Arena Shield + Dynamic Flame/Bolt */}
+          {/* Sporty diagonal LK monogram */}
+          <rect x="4" y="4" width="28" height="28" rx="7" fill="#991b1b" />
           <path
-            d="M18 3L31 8.5V17.5C31 25.2 25.4 31.6 18 33.5C10.6 31.6 5 25.2 5 17.5V8.5L18 3Z"
-            fill="#991b1b"
-            stroke="#ffffff"
-            strokeWidth="2.2"
-          />
-          <path
-            d="M18 9L24.5 24H20.8L19.5 20.5H16.5L15.2 24H11.5L18 9ZM18 14.2L17.1 17.8H18.9L18 14.2Z"
+            d="M9 10H13V22H18.5V25.5H9V10Z"
             fill="#ffffff"
           />
-          <circle cx="28" cy="7" r="3.5" fill="#fbbf24" stroke="#ffffff" strokeWidth="1.4" />
+          <path
+            d="M20.5 10H24.2V16.2L29 10H33.2L27.5 17.2L33.5 25.5H29L24.2 18.8V25.5H20.5V10Z"
+            fill="#fbbf24"
+          />
         </svg>
       </div>
 
       <div className="leading-none">
         <div className="flex items-baseline gap-0.5">
           <span className="text-xl font-black tracking-tight text-slate-900">
-            Arena
+            Laga
           </span>
           <span className="text-xl font-black tracking-tight text-red-600">
-            Skor
+            Kini
           </span>
           <span className="ml-1 rounded bg-red-600 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-white">
-            LIVE
+            WORLD
           </span>
         </div>
         {showTagline && (
           <span className="hidden sm:block mt-0.5 text-[10px] font-semibold tracking-wider text-slate-500">
-            {SITE_CONFIG.name.toUpperCase()} • SEMUA OLAHRAGA &amp; LIVE SCORE
+            {SITE_CONFIG.name.toUpperCase()} • DUNIA OLAHRAGA &amp; LIVE SCORE
           </span>
         )}
       </div>

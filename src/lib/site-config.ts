@@ -3,23 +3,35 @@ export const SPORT_CATEGORIES = [
   "Sepakbola",
   "Bulutangkis",
   "MotoGP",
+  "F1",
   "Basket",
+  "Tenis",
   "Ragam",
-  "Internasional",
+  "Dunia",
 ] as const;
 
 export const SITE_CONFIG = {
-  name: "ArenaSkor",
-  tagline: "Portal Berita Olahraga Terkini, Live Score & Jadwal Resmi",
+  name: "LagaKini",
+  tagline: "Berita Olahraga Dunia Terkini, Live Score & Jadwal Resmi",
   description:
-    "Portal berita olahraga terlengkap yang terupdate otomatis: Sepakbola, Bulutangkis, MotoGP, Basket, serta live score real-time, klasemen liga, dan panduan siaran resmi.",
-  domain: "https://arenaskor.vercel.app",
-  email: "redaksi@arenaskor.example.com",
+    "Portal berita olahraga terlengkap dari seluruh dunia yang terupdate otomatis: Sepakbola, Bulutangkis, MotoGP, Formula 1, Basket, Tenis, live score real-time, dan jadwal siaran resmi.",
+  domain: "https://lagakini.vercel.app",
+  email: "redaksi@lagakini.example.com",
   adsenseClient: process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "",
   rssFeeds: [
     {
       name: "Detik Sepakbola",
       url: "https://sport.detik.com/sepakbola/rss",
+      category: "Sepakbola",
+    },
+    {
+      name: "Sky Sports Football",
+      url: "https://www.skysports.com/rss/0,20514,11095,00.xml",
+      category: "Sepakbola",
+    },
+    {
+      name: "ESPN Soccer",
+      url: "https://www.espn.com/espn/rss/soccer/news",
       category: "Sepakbola",
     },
     {
@@ -33,19 +45,39 @@ export const SITE_CONFIG = {
       category: "MotoGP",
     },
     {
+      name: "Motorsport MotoGP",
+      url: "https://www.motorsport.com/rss/motogp/news/",
+      category: "MotoGP",
+    },
+    {
+      name: "Motorsport F1",
+      url: "https://www.motorsport.com/rss/f1/news/",
+      category: "F1",
+    },
+    {
       name: "Detik Basket",
       url: "https://sport.detik.com/basket/rss",
       category: "Basket",
     },
     {
-      name: "Detik Sport",
-      url: "https://sport.detik.com/rss",
+      name: "ESPN NBA",
+      url: "https://www.espn.com/espn/rss/nba/news",
+      category: "Basket",
+    },
+    {
+      name: "ESPN Tennis",
+      url: "https://www.espn.com/espn/rss/tennis/news",
+      category: "Tenis",
+    },
+    {
+      name: "Detik Sport Lain",
+      url: "https://sport.detik.com/sport-lain/rss",
       category: "Ragam",
     },
     {
-      name: "ESPN Sports",
-      url: "https://www.espn.com/espn/rss/news",
-      category: "Internasional",
+      name: "Sky Sports World",
+      url: "https://www.skysports.com/rss/12040",
+      category: "Dunia",
     },
   ],
   officialBroadcasters: [
