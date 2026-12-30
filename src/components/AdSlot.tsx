@@ -24,6 +24,11 @@ export function AdSlot({ slotName, format = "horizontal" }: AdSlotProps) {
     );
   }
 
+  // Sembunyikan placeholder di production agar tampilan bersih saat belum ada AdSense
+  if (process.env.NODE_ENV === "production") {
+    return null;
+  }
+
   return (
     <div
       className={`w-full rounded-xl border border-dashed border-slate-700/80 bg-[#111827]/60 px-4 py-4 flex flex-col items-center justify-center text-center ${heightClass}`}
