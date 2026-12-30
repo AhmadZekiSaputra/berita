@@ -310,6 +310,8 @@ export async function getStandings(): Promise<LeagueStandings[]> {
     { slug: "eng.1", id: "epl", name: "Premier League" },
     { slug: "esp.1", id: "laliga", name: "La Liga" },
     { slug: "ita.1", id: "seriea", name: "Serie A" },
+    { slug: "ger.1", id: "bundesliga", name: "Bundesliga" },
+    { slug: "fra.1", id: "ligue1", name: "Ligue 1" },
     { slug: "ksa.1", id: "ksa", name: "Liga Arab" },
   ];
 
@@ -329,7 +331,7 @@ export async function getStandings(): Promise<LeagueStandings[]> {
         const entries = data.children?.[0]?.standings?.entries || [];
         if (entries.length === 0) return;
 
-        const rows: StandingRow[] = entries.slice(0, 10).map((entry, idx) => {
+        const rows: StandingRow[] = entries.slice(0, 20).map((entry, idx) => {
           const val = (name: string) =>
             Number(entry.stats?.find((s) => s.name === name)?.value ?? 0);
           const disp = (name: string) =>

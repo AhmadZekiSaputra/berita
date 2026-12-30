@@ -17,28 +17,28 @@ export function StandingsTabs({ standings }: { standings: LeagueStandings[] }) {
         <div className="flex items-center gap-2">
           <Trophy className="h-4 w-4 text-amber-500" />
           <h3 className="text-sm font-extrabold text-slate-900">
-            Klasemen Liga
+            Klasemen Liga Dunia
           </h3>
         </div>
         <Link
           href="/klasemen"
           className="text-xs font-bold text-red-600 hover:underline"
         >
-          Lengkap
+          Semua
         </Link>
       </div>
 
       {standings.length > 1 && (
-        <div className="mb-3 flex gap-1.5 rounded-lg bg-slate-100 p-1 text-[11px] font-bold">
+        <div className="mb-3 flex gap-1.5 overflow-x-auto pb-1 text-[11px] font-bold">
           {standings.map((league) => (
             <button
               key={league.id}
               type="button"
               onClick={() => setActiveId(league.id)}
-              className={`flex-1 rounded-md py-1.5 transition-colors cursor-pointer ${
+              className={`shrink-0 rounded-full px-2.5 py-1 transition-colors cursor-pointer whitespace-nowrap ${
                 league.id === active.id
-                  ? "bg-white text-red-600 shadow-xs"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-[#0b132b] text-white"
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
               }`}
             >
               {league.name}
@@ -47,32 +47,36 @@ export function StandingsTabs({ standings }: { standings: LeagueStandings[] }) {
         </div>
       )}
 
-      <table className="w-full text-xs">
-        <thead>
-          <tr className="border-b border-slate-200 text-slate-500">
-            <th className="py-2 text-left">#</th>
-            <th className="py-2 text-left">Klub</th>
-            <th className="py-2 text-center">M</th>
-            <th className="py-2 text-center">GD</th>
-            <th className="py-2 text-right">Poin</th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-slate-100">
-          {active.rows.slice(0, 6).map((row) => (
-            <tr key={row.team} className="text-slate-800 hover:bg-slate-50">
-              <td className="py-2 font-mono text-slate-500">{row.pos}</td>
-              <td className="py-2 font-semibold">{row.team}</td>
-              <td className="py-2 text-center text-slate-500">{row.played}</td>
-              <td className="py-2 text-center font-mono text-slate-500">
-                {row.gd}
-              </td>
-              <td className="py-2 text-right font-extrabold text-red-600">
-                {row.points}
-              </td>
+      <div className="overflow-x-auto">
+        <table className="w-full text-xs">
+          <thead>
+            <tr className="border-b border-slate-200 text-slate-500">
+              <th className="py-2 text-left">#</th>
+              <th className="py-2 text-left">Klub</th>
+              <th className="py-2 text-center">M</th>
+              <th className="py-2 text-center">GD</th>
+              <th className="py-2 text-right">Poin</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {active.rows.slice(0, 6).map((row) => (
+              <tr key={row.team} className="text-slate-800 hover:bg-slate-50">
+                <td className="py-2 font-mono text-slate-500">{row.pos}</td>
+                <td className="py-2 font-semibold truncate max-w-[140px]">
+                  {row.team}
+                </td>
+                <td className="py-2 text-center text-slate-500">{row.played}</td>
+                <td className="py-2 text-center font-mono text-slate-500">
+                  {row.gd}
+                </td>
+                <td className="py-2 text-right font-extrabold text-red-600">
+                  {row.points}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
