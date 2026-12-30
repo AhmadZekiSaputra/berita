@@ -42,6 +42,93 @@ const DEFAULT_IMAGES = [
   "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=1000&q=80",
 ];
 
+const PEMAIN_ID_KEYWORDS = [
+  "timnas indonesia",
+  "timnas",
+  "garuda",
+  "pemain indonesia",
+  "pssi",
+  "jay idzes",
+  "marselino",
+  "maarten paes",
+  "rizky ridho",
+  "verdonk",
+  "thom haye",
+  "struick",
+  "oratmangoen",
+  "hubner",
+  "walsh",
+  "elkan baggott",
+  "asnawi",
+  "pratama arhan",
+  "egy maulana",
+  "witan",
+  "naturalisasi",
+  "abroad",
+  "indonesia u-",
+];
+
+const LIGA_ID_KEYWORDS = [
+  "liga 1",
+  "bri liga 1",
+  "super league",
+  "liga indonesia",
+  "persib",
+  "persija",
+  "persebaya",
+  "arema",
+  "psm makassar",
+  "bali united",
+  "borneo fc",
+  "madura united",
+  "psim",
+  "dewa united",
+  "malut united",
+  "persis solo",
+  "pss sleman",
+  "liga 2",
+];
+
+const LIGA_ARAB_KEYWORDS = [
+  "liga arab",
+  "saudi pro league",
+  "al nassr",
+  "al-nassr",
+  "al hilal",
+  "al-hilal",
+  "al ittihad",
+  "al-ittihad",
+  "al ahli",
+  "al-ahli",
+  "cristiano ronaldo",
+  "ronaldo",
+  "neymar",
+  "benzema",
+  "sadio mane",
+  "arab saudi",
+  "saudi",
+];
+
+function detectCategory(
+  title: string,
+  summary: string,
+  defaultCategory: string
+): string {
+  const haystack = `${title} ${summary}`.toLowerCase();
+
+  if (PEMAIN_ID_KEYWORDS.some((kw) => haystack.includes(kw))) {
+    return "Pemain Indonesia";
+  }
+  if (LIGA_ARAB_KEYWORDS.some((kw) => haystack.includes(kw))) {
+    return "Liga Arab";
+  }
+  if (LIGA_ID_KEYWORDS.some((kw) => haystack.includes(kw))) {
+    return "Liga Indonesia";
+  }
+
+  return defaultCategory;
+}
+
 function createSlug(text: string): string {
   return text
     .toLowerCase()
@@ -77,8 +164,13 @@ function extractImage(item: CustomItem, index: number): string {
 }
 
 export async function getFootballNews(category?: string): Promise<NewsArticle[]> {
+  const isSpecialFilter =
+    category === "Pemain Indonesia" ||
+    category === "Liga Indonesia" ||
+    category === "Liga Arab";
+
   const feedsToFetch =
-    category && category !== "Semua"
+    category && category !== "Semua" && !isSpecialFilter
       ? SITE_CONFIG.rssFeeds.filter(
           (f) => f.category.toLowerCase() === category.toLowerCase()
         )
@@ -90,7 +182,8 @@ export async function getFootballNews(category?: string): Promise<NewsArticle[]>
     feedsToFetch.map(async (feedConfig) => {
       try {
         const feed = await parser.parseURL(feedConfig.url);
-        const items = (feed.items || []).slice(0, 12);
+        const limit = feedConfig.name === "Detik Sepakbola" ? 30 : 12;
+        const items = (feed.items || []).slice(0, limit);
 
         items.forEach((item, idx) => {
           const title = item.title?.trim();
@@ -106,6 +199,12 @@ export async function getFootballNews(category?: string): Promise<NewsArticle[]>
           const slug = createSlug(title);
           if (!slug) return;
 
+          const smartCategory = detectCategory(
+            title,
+            summary,
+            feedConfig.category
+          );
+
           fetchedArticles.push({
             slug,
             title,
@@ -116,7 +215,7 @@ export async function getFootballNews(category?: string): Promise<NewsArticle[]>
             image: extractImage(item, idx),
             source: feedConfig.name,
             sourceUrl: item.link || feedConfig.url,
-            category: feedConfig.category,
+            category: smartCategory,
             publishedAt:
               item.isoDate || item.pubDate || new Date().toISOString(),
             readingTime: `${Math.max(2, Math.ceil((rawText.length || 300) / 500))} menit baca`,
@@ -135,12 +234,16 @@ export async function getFootballNews(category?: string): Promise<NewsArticle[]>
     }
   }
 
-  const sorted = Array.from(uniqueMap.values())
-    .sort(
-      (a, b) =>
-        new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-    )
-    .slice(0, 80);
+  let sorted = Array.from(uniqueMap.values()).sort(
+    (a, b) =>
+      new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+  );
+
+  if (isSpecialFilter && category) {
+    sorted = sorted.filter((a) => a.category === category);
+  }
+
+  sorted = sorted.slice(0, 90);
 
   if (sorted.length > 0) {
     return sorted;
@@ -155,7 +258,7 @@ export async function getFootballNews(category?: string): Promise<NewsArticle[]>
       content:
         "Sistem tidak dapat menjangkau sumber RSS eksternal saat ini. Pastikan perangkat terhubung ke internet.",
       image: DEFAULT_IMAGES[0],
-      source: "Sistem SuduTribun",
+      source: "Sistem SisiLapangan",
       sourceUrl: SITE_CONFIG.domain,
       category: "Info",
       publishedAt: new Date().toISOString(),

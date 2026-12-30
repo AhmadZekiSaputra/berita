@@ -115,6 +115,11 @@ async function HomeContent({
   const sideHeadlines = articles.slice(1, 4);
   const trending = articles.slice(4, 9);
 
+  // High-demand Indonesian reader shelves
+  const pemainIdNews = articles.filter((a) => a.category === "Pemain Indonesia");
+  const ligaIdNews = articles.filter((a) => a.category === "Liga Indonesia");
+  const ligaArabNews = articles.filter((a) => a.category === "Liga Arab");
+
   // Sport-specific shelves (for the "Semua" magazine homepage)
   const soccerNews = articles.filter((a) => a.category === "Sepakbola");
   const racketNews = articles.filter(
@@ -246,7 +251,28 @@ async function HomeContent({
           {activeCategory === "Semua" && (
             <>
               <ChannelSection
-                title="Sepakbola Dunia & Nasional"
+                title="🇮🇩 Sorotan Pemain & Timnas Indonesia"
+                categoryLink="/?kategori=Pemain%20Indonesia"
+                articles={pemainIdNews}
+                accentClass="border-red-600"
+              />
+
+              <ChannelSection
+                title="Liga Indonesia (Liga 1 & Klub Tanah Air)"
+                categoryLink="/?kategori=Liga%20Indonesia"
+                articles={ligaIdNews}
+                accentClass="border-rose-700"
+              />
+
+              <ChannelSection
+                title="Liga Arab (Saudi Pro League & Bintang Dunia)"
+                categoryLink="/?kategori=Liga%20Arab"
+                articles={ligaArabNews}
+                accentClass="border-emerald-700"
+              />
+
+              <ChannelSection
+                title="Sepakbola Dunia & Eropa"
                 categoryLink="/?kategori=Sepakbola"
                 articles={soccerNews}
                 accentClass="border-red-600"

@@ -10,7 +10,7 @@ export function Navbar() {
       <div className="border-b border-slate-200 w-full">
         <div className="flex w-full items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link href="/" className="shrink-0">
-            <Logo showTagline />
+            <Logo showIcon={false} showTagline />
           </Link>
 
           {/* Search Bar (Desktop & Tablet) */}
@@ -23,7 +23,7 @@ export function Navbar() {
             <input
               type="search"
               name="q"
-              placeholder="Cari berita bola, bulutangkis, MotoGP, tim..."
+              placeholder="Cari Timnas, Liga 1, Liga Arab, MotoGP, bulutangkis..."
               className="w-full bg-transparent px-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none"
             />
             <button

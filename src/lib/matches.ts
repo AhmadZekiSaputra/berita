@@ -56,6 +56,27 @@ export interface LeagueStandings {
 
 const LEAGUES = [
   {
+    slug: "idn.1",
+    name: "Liga 1 Indonesia",
+    code: "ID1",
+    stream: "Vidio / Indosiar",
+    streamUrl: "https://www.vidio.com/categories/sports",
+  },
+  {
+    slug: "ksa.1",
+    name: "Liga Arab (Saudi Pro League)",
+    code: "KSA",
+    stream: "Vision+ / SPOTV",
+    streamUrl: "https://www.visionplus.id/sports",
+  },
+  {
+    slug: "afc.champions",
+    name: "AFC Champions League",
+    code: "ACL",
+    stream: "RCTI+ / Vision+",
+    streamUrl: "https://www.rctiplus.com/",
+  },
+  {
     slug: "eng.1",
     name: "Premier League",
     code: "EPL",
@@ -252,6 +273,7 @@ interface EspnStandingEntry {
 export async function getStandings(): Promise<LeagueStandings[]> {
   const targets = [
     { slug: "eng.1", id: "epl", name: "Premier League" },
+    { slug: "ksa.1", id: "ksa", name: "Liga Arab" },
     { slug: "esp.1", id: "laliga", name: "La Liga" },
   ];
 

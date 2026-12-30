@@ -1,5 +1,8 @@
 export const SPORT_CATEGORIES = [
   "Semua",
+  "Pemain Indonesia",
+  "Liga Indonesia",
+  "Liga Arab",
   "Sepakbola",
   "Bulutangkis",
   "MotoGP",
@@ -11,12 +14,12 @@ export const SPORT_CATEGORIES = [
 ] as const;
 
 export const SITE_CONFIG = {
-  name: "SuduTribun",
-  tagline: "Berita Olahraga Dunia Terkini, Live Score & Jadwal Resmi",
+  name: "SisiLapangan",
+  tagline: "Berita Olahraga Dunia, Timnas, Liga Indonesia & Liga Arab",
   description:
-    "Portal berita olahraga terlengkap dari seluruh dunia yang terupdate otomatis: Sepakbola, Bulutangkis, MotoGP, Formula 1, Basket, Tenis, live score real-time, dan jadwal siaran resmi.",
+    "Portal berita olahraga terlengkap dari seluruh dunia yang terupdate otomatis: Timnas & Pemain Indonesia, Liga Indonesia, Liga Arab, Sepakbola Eropa, Bulutangkis, MotoGP, F1, Basket, Tenis, dan live score real-time.",
   domain: "https://berita-ivory-two.vercel.app",
-  email: "redaksi@sudutribun.example.com",
+  email: "redaksi@sisilapangan.example.com",
   adsenseClient:
     process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "ca-pub-9742730268743596",
   rssFeeds: [
@@ -84,19 +87,19 @@ export const SITE_CONFIG = {
   officialBroadcasters: [
     {
       name: "Vidio",
-      leagues: "Liga Inggris, Liga Champions, Liga 1, NBA, BWF",
+      leagues: "Liga 1 Indonesia, Liga Inggris, Liga Champions, NBA, BWF",
       url: "https://www.vidio.com/categories/sports",
       badge: "Resmi ID",
     },
     {
       name: "Vision+",
-      leagues: "Timnas Indonesia, AFC, MotoGP, BWF",
+      leagues: "Timnas Indonesia, AFC Champions League, MotoGP, BWF",
       url: "https://www.visionplus.id/sports",
       badge: "Resmi ID",
     },
     {
       name: "RCTI+",
-      leagues: "Timnas Indonesia & Turnamen AFC / BWF",
+      leagues: "Timnas Indonesia, Liga Arab / AFC & Turnamen BWF",
       url: "https://www.rctiplus.com/tv/rcti",
       badge: "Gratis TV",
     },
