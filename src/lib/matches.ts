@@ -70,13 +70,6 @@ const LEAGUES = [
     streamUrl: "https://www.visionplus.id/sports",
   },
   {
-    slug: "afc.champions",
-    name: "AFC Champions League",
-    code: "ACL",
-    stream: "RCTI+ / Vision+",
-    streamUrl: "https://www.rctiplus.com/",
-  },
-  {
     slug: "eng.1",
     name: "Premier League",
     code: "EPL",
@@ -98,11 +91,53 @@ const LEAGUES = [
     streamUrl: "https://www.vidio.com/categories/sports",
   },
   {
+    slug: "ger.1",
+    name: "Bundesliga",
+    code: "BUN",
+    stream: "Vision+ / RCTI+",
+    streamUrl: "https://www.visionplus.id/sports",
+  },
+  {
+    slug: "fra.1",
+    name: "Ligue 1",
+    code: "L1F",
+    stream: "beIN Sports Connect",
+    streamUrl: "https://connect-id.beinsports.com/",
+  },
+  {
+    slug: "ned.1",
+    name: "Eredivisie",
+    code: "ERE",
+    stream: "Vidio / MNC Vision",
+    streamUrl: "https://www.vidio.com/categories/sports",
+  },
+  {
     slug: "uefa.champions",
     name: "UEFA Champions League",
     code: "UCL",
     stream: "Vidio / SCTV",
     streamUrl: "https://www.vidio.com/categories/sports",
+  },
+  {
+    slug: "uefa.europa",
+    name: "UEFA Europa League",
+    code: "UEL",
+    stream: "Vidio / SCTV",
+    streamUrl: "https://www.vidio.com/categories/sports",
+  },
+  {
+    slug: "afc.champions",
+    name: "AFC Champions League",
+    code: "ACL",
+    stream: "RCTI+ / Vision+",
+    streamUrl: "https://www.rctiplus.com/",
+  },
+  {
+    slug: "usa.1",
+    name: "MLS Amerika",
+    code: "MLS",
+    stream: "Apple TV / MLS Season Pass",
+    streamUrl: "https://tv.apple.com/",
   },
 ];
 
@@ -273,8 +308,9 @@ interface EspnStandingEntry {
 export async function getStandings(): Promise<LeagueStandings[]> {
   const targets = [
     { slug: "eng.1", id: "epl", name: "Premier League" },
-    { slug: "ksa.1", id: "ksa", name: "Liga Arab" },
     { slug: "esp.1", id: "laliga", name: "La Liga" },
+    { slug: "ita.1", id: "seriea", name: "Serie A" },
+    { slug: "ksa.1", id: "ksa", name: "Liga Arab" },
   ];
 
   const standingsList: LeagueStandings[] = [];
