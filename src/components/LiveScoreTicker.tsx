@@ -139,13 +139,31 @@ export function LiveScoreTicker({
                   <span className="text-emerald-700">{m.kickoff}</span>
                 )}
               </div>
-              <div className="flex items-center justify-between text-xs font-bold text-slate-900">
-                <span className="truncate pr-2">{m.homeTeam}</span>
-                <span className="font-mono">{m.homeScore ?? "-"}</span>
+              <div className="flex items-center justify-between gap-2 text-xs font-bold text-slate-900">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  {m.homeLogo && (
+                    <img
+                      src={m.homeLogo}
+                      alt={m.homeTeam}
+                      className="h-4 w-4 shrink-0 object-contain"
+                    />
+                  )}
+                  <span className="truncate">{m.homeTeam}</span>
+                </div>
+                <span className="font-mono shrink-0">{m.homeScore ?? "-"}</span>
               </div>
-              <div className="flex items-center justify-between text-xs font-bold text-slate-900 mt-0.5">
-                <span className="truncate pr-2">{m.awayTeam}</span>
-                <span className="font-mono">{m.awayScore ?? "-"}</span>
+              <div className="flex items-center justify-between gap-2 text-xs font-bold text-slate-900 mt-1">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  {m.awayLogo && (
+                    <img
+                      src={m.awayLogo}
+                      alt={m.awayTeam}
+                      className="h-4 w-4 shrink-0 object-contain"
+                    />
+                  )}
+                  <span className="truncate">{m.awayTeam}</span>
+                </div>
+                <span className="font-mono shrink-0">{m.awayScore ?? "-"}</span>
               </div>
             </Link>
           ))}

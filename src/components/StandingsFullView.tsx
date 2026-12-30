@@ -91,7 +91,16 @@ export function StandingsFullView({
                       </span>
                     </td>
                     <td className="py-3 px-2 font-bold text-slate-900">
-                      {row.team}
+                      <div className="flex items-center gap-2.5">
+                        {row.logo && (
+                          <img
+                            src={row.logo}
+                            alt={row.team}
+                            className="h-6 w-6 shrink-0 object-contain"
+                          />
+                        )}
+                        <span>{row.team}</span>
+                      </div>
                     </td>
                     <td className="py-3 px-2 text-center text-slate-500">
                       {row.played}

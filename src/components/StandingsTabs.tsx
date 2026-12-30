@@ -62,8 +62,17 @@ export function StandingsTabs({ standings }: { standings: LeagueStandings[] }) {
             {active.rows.slice(0, 6).map((row) => (
               <tr key={row.team} className="text-slate-800 hover:bg-slate-50">
                 <td className="py-2 font-mono text-slate-500">{row.pos}</td>
-                <td className="py-2 font-semibold truncate max-w-[140px]">
-                  {row.team}
+                <td className="py-2 font-semibold">
+                  <div className="flex items-center gap-2 min-w-0">
+                    {row.logo && (
+                      <img
+                        src={row.logo}
+                        alt={row.team}
+                        className="h-4 w-4 shrink-0 object-contain"
+                      />
+                    )}
+                    <span className="truncate max-w-[120px]">{row.team}</span>
+                  </div>
                 </td>
                 <td className="py-2 text-center text-slate-500">{row.played}</td>
                 <td className="py-2 text-center font-mono text-slate-500">

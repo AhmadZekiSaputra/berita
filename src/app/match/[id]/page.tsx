@@ -44,9 +44,17 @@ async function MatchContent({
 
         <div className="grid grid-cols-3 items-center gap-2 sm:gap-4 text-center">
           <div className="min-w-0">
-            <div className="mx-auto mb-2 flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-xl sm:rounded-2xl border border-slate-200 bg-slate-100 text-sm sm:text-lg font-black text-slate-900">
-              {match.homeShort}
-            </div>
+            {match.homeLogo ? (
+              <img
+                src={match.homeLogo}
+                alt={match.homeTeam}
+                className="mx-auto mb-2 h-12 w-12 sm:h-16 sm:w-16 object-contain"
+              />
+            ) : (
+              <div className="mx-auto mb-2 flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-xl sm:rounded-2xl border border-slate-200 bg-slate-100 text-sm sm:text-lg font-black text-slate-900">
+                {match.homeShort}
+              </div>
+            )}
             <h1 className="truncate text-xs sm:text-xl font-extrabold text-slate-900">
               {match.homeTeam}
             </h1>
@@ -69,9 +77,17 @@ async function MatchContent({
           </div>
 
           <div className="min-w-0">
-            <div className="mx-auto mb-2 flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-xl sm:rounded-2xl border border-slate-200 bg-slate-100 text-sm sm:text-lg font-black text-slate-900">
-              {match.awayShort}
-            </div>
+            {match.awayLogo ? (
+              <img
+                src={match.awayLogo}
+                alt={match.awayTeam}
+                className="mx-auto mb-2 h-12 w-12 sm:h-16 sm:w-16 object-contain"
+              />
+            ) : (
+              <div className="mx-auto mb-2 flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-xl sm:rounded-2xl border border-slate-200 bg-slate-100 text-sm sm:text-lg font-black text-slate-900">
+                {match.awayShort}
+              </div>
+            )}
             <h2 className="truncate text-xs sm:text-xl font-extrabold text-slate-900">
               {match.awayTeam}
             </h2>

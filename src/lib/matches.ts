@@ -25,6 +25,8 @@ export interface FootballMatch {
   awayTeam: string;
   homeShort: string;
   awayShort: string;
+  homeLogo?: string;
+  awayLogo?: string;
   homeScore: number | null;
   awayScore: number | null;
   youtubeEmbedId?: string;
@@ -41,6 +43,7 @@ export interface FootballMatch {
 export interface StandingRow {
   pos: number;
   team: string;
+  logo?: string;
   played: number;
   won: number;
   drawn: number;
@@ -165,6 +168,7 @@ interface EspnCompetitor {
   team?: {
     displayName?: string;
     abbreviation?: string;
+    logo?: string;
   };
   statistics?: Array<{
     name?: string;
@@ -241,6 +245,8 @@ export async function getMatches(): Promise<FootballMatch[]> {
             awayTeam: away.team?.displayName || "Away",
             homeShort: home.team?.abbreviation || "HOM",
             awayShort: away.team?.abbreviation || "AWY",
+            homeLogo: home.team?.logo,
+            awayLogo: away.team?.logo,
             homeScore,
             awayScore,
             officialStreamName: league.stream,
@@ -313,7 +319,10 @@ export async function getMatchById(
 }
 
 interface EspnStandingEntry {
-  team?: { displayName?: string };
+  team?: {
+    displayName?: string;
+    logos?: Array<{ href?: string }>;
+  };
   stats?: Array<{ name?: string; value?: number; displayValue?: string }>;
 }
 
@@ -352,6 +361,7 @@ export async function getStandings(): Promise<LeagueStandings[]> {
           return {
             pos: val("rank") || idx + 1,
             team: entry.team?.displayName || "Club",
+            logo: entry.team?.logos?.[0]?.href,
             played: val("gamesPlayed"),
             won: val("wins"),
             drawn: val("ties"),

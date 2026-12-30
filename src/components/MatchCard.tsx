@@ -29,30 +29,46 @@ export function MatchCard({ match }: { match: FootballMatch }) {
       </div>
 
       <div className="space-y-2">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-slate-100 text-[10px] font-bold text-slate-700 border border-slate-200">
-              {match.homeShort}
-            </span>
-            <span className="text-sm font-bold text-slate-900 group-hover:text-red-600 transition-colors">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            {match.homeLogo ? (
+              <img
+                src={match.homeLogo}
+                alt={match.homeTeam}
+                className="h-7 w-7 shrink-0 rounded-md object-contain bg-slate-50 p-0.5"
+              />
+            ) : (
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-slate-100 text-[10px] font-bold text-slate-700 border border-slate-200">
+                {match.homeShort}
+              </span>
+            )}
+            <span className="truncate text-sm font-bold text-slate-900 group-hover:text-red-600 transition-colors">
               {match.homeTeam}
             </span>
           </div>
-          <span className="font-mono text-base font-extrabold text-slate-900">
+          <span className="font-mono text-base font-extrabold text-slate-900 shrink-0">
             {match.homeScore ?? "-"}
           </span>
         </div>
 
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-slate-100 text-[10px] font-bold text-slate-700 border border-slate-200">
-              {match.awayShort}
-            </span>
-            <span className="text-sm font-bold text-slate-900 group-hover:text-red-600 transition-colors">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            {match.awayLogo ? (
+              <img
+                src={match.awayLogo}
+                alt={match.awayTeam}
+                className="h-7 w-7 shrink-0 rounded-md object-contain bg-slate-50 p-0.5"
+              />
+            ) : (
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-slate-100 text-[10px] font-bold text-slate-700 border border-slate-200">
+                {match.awayShort}
+              </span>
+            )}
+            <span className="truncate text-sm font-bold text-slate-900 group-hover:text-red-600 transition-colors">
               {match.awayTeam}
             </span>
           </div>
-          <span className="font-mono text-base font-extrabold text-slate-900">
+          <span className="font-mono text-base font-extrabold text-slate-900 shrink-0">
             {match.awayScore ?? "-"}
           </span>
         </div>
