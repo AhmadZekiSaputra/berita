@@ -6,9 +6,9 @@ import { SPORT_CATEGORIES } from "@/lib/site-config";
 export function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-white shadow-sm">
-      {/* Top Bar: Logo + Search + Action Buttons */}
-      <div className="border-b border-slate-200">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      {/* Top Bar: Logo + Search + Action Buttons (Full Width) */}
+      <div className="border-b border-slate-200 w-full">
+        <div className="flex w-full items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link href="/" className="shrink-0">
             <Logo showTagline />
           </Link>
@@ -84,9 +84,9 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Red Channel Navigation Bar (ala Bola.com) */}
-      <nav className="bg-red-600 text-white">
-        <div className="mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-4 py-1.5 sm:px-6 text-xs sm:text-sm font-bold">
+      {/* Red Channel Navigation Bar (Full Width, ala Bola.com) */}
+      <nav className="bg-red-600 text-white w-full">
+        <div className="flex w-full items-center gap-1 overflow-x-auto px-4 py-1.5 sm:px-6 text-xs sm:text-sm font-bold">
           {SPORT_CATEGORIES.map((cat) => {
             const href =
               cat === "Semua" ? "/" : `/?kategori=${encodeURIComponent(cat)}`;
