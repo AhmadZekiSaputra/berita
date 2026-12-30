@@ -19,6 +19,7 @@ export interface FootballMatch {
   status: MatchStatus;
   minute?: string;
   kickoff: string;
+  kickoffTimestamp: number;
   stadium: string;
   homeTeam: string;
   awayTeam: string;
@@ -220,6 +221,8 @@ export async function getMatches(): Promise<FootballMatch[]> {
             compObj.statistics?.find((s) => s.name === statName)
               ?.displayValue ?? "-";
 
+          const kickoffTimestamp = ev.date ? Date.parse(ev.date) || 0 : 0;
+
           results.push({
             id: `${league.code.toLowerCase()}-${ev.id}`,
             league: league.name,
@@ -232,6 +235,7 @@ export async function getMatches(): Promise<FootballMatch[]> {
                   ? "FT"
                   : undefined,
             kickoff: formatKickoffWib(ev.date),
+            kickoffTimestamp,
             stadium: comp?.venue?.fullName || "Stadion Resmi",
             homeTeam: home.team?.displayName || "Home",
             awayTeam: away.team?.displayName || "Away",
@@ -284,13 +288,21 @@ export async function getMatches(): Promise<FootballMatch[]> {
     })
   );
 
-  // Sort LIVE first, then UPCOMING, then FINISHED
+  // Sort LIVE first (earliest kickoff), then UPCOMING chronologically (soonest -> later),
+  // then FINISHED (most recent first)
   const order: Record<MatchStatus, number> = {
     LIVE: 0,
     UPCOMING: 1,
     FINISHED: 2,
   };
-  return results.sort((a, b) => order[a.status] - order[b.status]);
+  return results.sort((a, b) => {
+    const statusDiff = order[a.status] - order[b.status];
+    if (statusDiff !== 0) return statusDiff;
+    if (a.status === "FINISHED") {
+      return b.kickoffTimestamp - a.kickoffTimestamp;
+    }
+    return a.kickoffTimestamp - b.kickoffTimestamp;
+  });
 }
 
 export async function getMatchById(
