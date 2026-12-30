@@ -11,7 +11,7 @@ export function AdSlot({ slotName, format = "horizontal" }: AdSlotProps) {
   if (SITE_CONFIG.adsenseClient) {
     return (
       <div
-        className={`w-full overflow-hidden rounded-xl border border-slate-800 bg-[#111827] flex items-center justify-center ${heightClass}`}
+        className={`w-full overflow-hidden rounded-xl border border-slate-200 bg-white flex items-center justify-center ${heightClass}`}
       >
         <ins
           className="adsbygoogle block w-full"
@@ -24,21 +24,19 @@ export function AdSlot({ slotName, format = "horizontal" }: AdSlotProps) {
     );
   }
 
-  // Sembunyikan placeholder di production agar tampilan bersih saat belum ada AdSense
   if (process.env.NODE_ENV === "production") {
     return null;
   }
 
   return (
     <div
-      className={`w-full rounded-xl border border-dashed border-slate-700/80 bg-[#111827]/60 px-4 py-4 flex flex-col items-center justify-center text-center ${heightClass}`}
+      className={`w-full rounded-xl border border-dashed border-slate-300 bg-white px-4 py-4 flex flex-col items-center justify-center text-center ${heightClass}`}
     >
-      <span className="text-[10px] font-semibold uppercase tracking-widest text-slate-500">
+      <span className="text-[10px] font-semibold uppercase tracking-widest text-slate-400">
         Ruang Iklan / Google AdSense ({slotName})
       </span>
-      <p className="mt-1 text-xs text-slate-400">
-        Pasang <code className="text-emerald-400">NEXT_PUBLIC_ADSENSE_CLIENT</code> di
-        environment variable saat akun AdSense aktif.
+      <p className="mt-1 text-xs text-slate-500">
+        Pasang <code className="text-red-600 font-semibold">NEXT_PUBLIC_ADSENSE_CLIENT</code> saat AdSense aktif.
       </p>
     </div>
   );

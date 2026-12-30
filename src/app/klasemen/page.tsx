@@ -19,12 +19,14 @@ async function StandingsContent() {
       {standings.map((league) => (
         <section
           key={league.id}
-          className="rounded-2xl border border-slate-800 bg-[#131b29] p-5 overflow-x-auto"
+          className="rounded-2xl border border-slate-200 bg-white p-5 overflow-x-auto shadow-xs"
         >
-          <h2 className="text-lg font-bold text-white mb-4">{league.name}</h2>
+          <h2 className="text-lg font-extrabold text-slate-900 mb-4">
+            {league.name}
+          </h2>
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-slate-800 text-xs text-slate-400">
+              <tr className="border-b border-slate-200 text-xs text-slate-500">
                 <th className="py-2 text-left">#</th>
                 <th className="py-2 text-left">Klub</th>
                 <th className="py-2 text-center">M</th>
@@ -35,29 +37,29 @@ async function StandingsContent() {
                 <th className="py-2 text-right">Poin</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/70">
+            <tbody className="divide-y divide-slate-100">
               {league.rows.map((row) => (
-                <tr key={row.team} className="text-slate-200">
-                  <td className="py-2.5 font-mono text-slate-400">{row.pos}</td>
-                  <td className="py-2.5 font-semibold text-white">
+                <tr key={row.team} className="text-slate-700">
+                  <td className="py-2.5 font-mono text-slate-500">{row.pos}</td>
+                  <td className="py-2.5 font-bold text-slate-900">
                     {row.team}
                   </td>
-                  <td className="py-2.5 text-center text-slate-400">
+                  <td className="py-2.5 text-center text-slate-500">
                     {row.played}
                   </td>
-                  <td className="py-2.5 text-center text-slate-400">
+                  <td className="py-2.5 text-center text-slate-500">
                     {row.won}
                   </td>
-                  <td className="py-2.5 text-center text-slate-400">
+                  <td className="py-2.5 text-center text-slate-500">
                     {row.drawn}
                   </td>
-                  <td className="py-2.5 text-center text-slate-400">
+                  <td className="py-2.5 text-center text-slate-500">
                     {row.lost}
                   </td>
-                  <td className="py-2.5 text-center font-mono text-slate-300">
+                  <td className="py-2.5 text-center font-mono text-slate-600">
                     {row.gd}
                   </td>
-                  <td className="py-2.5 text-right font-bold text-emerald-400">
+                  <td className="py-2.5 text-right font-extrabold text-red-600">
                     {row.points}
                   </td>
                 </tr>
@@ -74,14 +76,14 @@ export default function KlasemenPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 space-y-8">
       <div className="flex items-center gap-3">
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400">
+        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-100 text-amber-600">
           <Trophy className="h-6 w-6" />
         </div>
         <div>
-          <h1 className="text-2xl font-extrabold text-white">
+          <h1 className="text-2xl font-extrabold text-slate-900">
             Klasemen Liga Terkini
           </h1>
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-slate-600">
             Data klasemen real-time: posisi klub, jumlah pertandingan, selisih
             gol, dan poin.
           </p>
@@ -92,7 +94,7 @@ export default function KlasemenPage() {
 
       <Suspense
         fallback={
-          <div className="rounded-2xl border border-slate-800 bg-[#131b29] p-8 text-center text-sm text-slate-400">
+          <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
             Memuat klasemen liga terbaru...
           </div>
         }

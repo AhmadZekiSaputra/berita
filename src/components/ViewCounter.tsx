@@ -20,8 +20,8 @@ export function ViewCounter() {
   if (views === null) return null;
 
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-[#111827] px-3 py-1 text-xs font-medium text-slate-300">
-      <Eye className="h-3.5 w-3.5 text-emerald-400" />
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700">
+      <Eye className="h-3.5 w-3.5 text-red-600" />
       <span>{views.toLocaleString("id-ID")} Views</span>
     </span>
   );

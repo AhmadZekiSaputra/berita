@@ -26,11 +26,12 @@ export const metadata: Metadata = {
   description: SITE_CONFIG.description,
   keywords: [
     "berita bola terkini",
+    "berita olahraga lengkap",
+    "bulutangkis",
+    "motogp",
+    "basket nba ibl",
     "live score bola",
-    "jadwal bola hari ini",
-    "klasemen liga inggris",
-    "liga 1 indonesia",
-    "streaming bola resmi",
+    "jadwal siaran resmi",
   ],
 };
 
@@ -40,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="id"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#0b0f17] text-slate-100">
+      <body className="min-h-full flex flex-col bg-[#f1f5f9] text-slate-900">
         {SITE_CONFIG.adsenseClient && (
           <Script
             async

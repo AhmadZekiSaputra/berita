@@ -1,8 +1,18 @@
+export const SPORT_CATEGORIES = [
+  "Semua",
+  "Sepakbola",
+  "Bulutangkis",
+  "MotoGP",
+  "Basket",
+  "Ragam",
+  "Internasional",
+] as const;
+
 export const SITE_CONFIG = {
   name: "GolFeed",
-  tagline: "Berita Bola Terkini, Live Score & Jadwal Siaran Resmi",
+  tagline: "Portal Berita Olahraga Terkini, Live Score & Jadwal Resmi",
   description:
-    "Portal berita sepak bola terkini yang terupdate otomatis, lengkap dengan live score, statistik pertandingan, klasemen liga, dan panduan siaran resmi.",
+    "Portal berita olahraga terlengkap yang terupdate otomatis: Sepakbola, Bulutangkis, MotoGP, Basket, serta live score, klasemen liga, dan panduan siaran resmi.",
   domain: "https://golfeed.vercel.app",
   email: "redaksi@golfeed.example.com",
   adsenseClient: process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "",
@@ -10,41 +20,56 @@ export const SITE_CONFIG = {
     {
       name: "Detik Sepakbola",
       url: "https://sport.detik.com/sepakbola/rss",
-      category: "Nasional & Dunia",
+      category: "Sepakbola",
     },
     {
-      name: "BBC Sport Football",
-      url: "https://feeds.bbci.co.uk/sport/football/rss.xml",
+      name: "Detik Raket",
+      url: "https://sport.detik.com/raket/rss",
+      category: "Bulutangkis",
+    },
+    {
+      name: "Detik MotoGP",
+      url: "https://sport.detik.com/moto-gp/rss",
+      category: "MotoGP",
+    },
+    {
+      name: "Detik Basket",
+      url: "https://sport.detik.com/basket/rss",
+      category: "Basket",
+    },
+    {
+      name: "Detik Sport",
+      url: "https://sport.detik.com/rss",
+      category: "Ragam",
+    },
+    {
+      name: "ESPN Sports",
+      url: "https://www.espn.com/espn/rss/news",
       category: "Internasional",
-    },
-    {
-      name: "ESPN FC",
-      url: "https://www.espn.com/espn/rss/soccer/news",
-      category: "Liga Eropa",
     },
   ],
   officialBroadcasters: [
     {
       name: "Vidio",
-      leagues: "Liga Inggris, Liga Champions, Liga 1 Indonesia",
+      leagues: "Liga Inggris, Liga Champions, Liga 1, NBA, BWF",
       url: "https://www.vidio.com/categories/sports",
       badge: "Resmi ID",
     },
     {
       name: "Vision+",
-      leagues: "Timnas Indonesia, AFC, Bundesliga, Euro",
+      leagues: "Timnas Indonesia, AFC, MotoGP, BWF",
       url: "https://www.visionplus.id/sports",
       badge: "Resmi ID",
     },
     {
       name: "RCTI+",
-      leagues: "Timnas Indonesia & Turnamen AFC",
+      leagues: "Timnas Indonesia & Turnamen AFC / BWF",
       url: "https://www.rctiplus.com/tv/rcti",
       badge: "Gratis TV",
     },
     {
       name: "beIN Sports Connect",
-      leagues: "La Liga, Serie A, Ligue 1, FA Cup",
+      leagues: "La Liga, Serie A, Ligue 1, F1, Tenis ATP",
       url: "https://connect-id.beinsports.com/",
       badge: "Resmi ID",
     },
@@ -60,19 +85,19 @@ export const SITE_CONFIG = {
     },
     {
       id: "gear-2",
-      title: "Sepatu Futsal & Bola Specs Accelerator",
-      price: "Rp 449.000",
-      tag: "Diskon 20%",
+      title: "Raket Bulutangkis Yonex Astrox Original",
+      price: "Rp 680.000",
+      tag: "Diskon 15%",
       marketplace: "Tokopedia",
-      url: "https://www.tokopedia.com/search?q=sepatu+futsal+specs+original",
+      url: "https://www.tokopedia.com/search?q=raket+yonex+astrox+original",
     },
     {
       id: "gear-3",
-      title: "Bola Sepak Size 5 Standar FIFA Quality",
-      price: "Rp 285.000",
+      title: "Sepatu Futsal & Bola Specs Accelerator",
+      price: "Rp 449.000",
       tag: "Rekomendasi",
       marketplace: "Shopee",
-      url: "https://shopee.co.id/search?keyword=bola+sepak+size+5+original",
+      url: "https://shopee.co.id/search?keyword=sepatu+futsal+specs+original",
     },
   ],
 };

@@ -76,14 +76,21 @@ function extractImage(item: CustomItem, index: number): string {
   return DEFAULT_IMAGES[index % DEFAULT_IMAGES.length];
 }
 
-export async function getFootballNews(): Promise<NewsArticle[]> {
+export async function getFootballNews(category?: string): Promise<NewsArticle[]> {
+  const feedsToFetch =
+    category && category !== "Semua"
+      ? SITE_CONFIG.rssFeeds.filter(
+          (f) => f.category.toLowerCase() === category.toLowerCase()
+        )
+      : SITE_CONFIG.rssFeeds;
+
   const fetchedArticles: NewsArticle[] = [];
 
   await Promise.allSettled(
-    SITE_CONFIG.rssFeeds.map(async (feedConfig) => {
+    feedsToFetch.map(async (feedConfig) => {
       try {
         const feed = await parser.parseURL(feedConfig.url);
-        const items = (feed.items || []).slice(0, 8);
+        const items = (feed.items || []).slice(0, 10);
 
         items.forEach((item, idx) => {
           const title = item.title?.trim();
@@ -105,7 +112,7 @@ export async function getFootballNews(): Promise<NewsArticle[]> {
             summary,
             content:
               rawText ||
-              "Baca laporan lengkap mengenai perkembangan terbaru pertandingan dan berita sepak bola ini melalui sumber resmi di bawah.",
+              "Baca laporan lengkap mengenai perkembangan terbaru berita olahraga ini melalui sumber resmi di bawah.",
             image: extractImage(item, idx),
             source: feedConfig.name,
             sourceUrl: item.link || feedConfig.url,
@@ -133,17 +140,16 @@ export async function getFootballNews(): Promise<NewsArticle[]> {
       (a, b) =>
         new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
     )
-    .slice(0, 20);
+    .slice(0, 36);
 
   if (sorted.length > 0) {
     return sorted;
   }
 
-  // Emergency fallback only if all live RSS feeds fail (e.g. offline environment)
   return [
     {
-      slug: "feed-berita-sedang-memuat-ulang",
-      title: "Sinkronisasi Berita Bola Real-Time",
+      slug: "sinkronisasi-berita-olahraga-real-time",
+      title: "Sinkronisasi Berita Olahraga Real-Time",
       summary:
         "Koneksi ke sumber RSS sedang dimuat ulang. Silakan refresh halaman beberapa saat lagi.",
       content:
@@ -156,6 +162,20 @@ export async function getFootballNews(): Promise<NewsArticle[]> {
       readingTime: "1 menit baca",
     },
   ];
+}
+
+export async function searchNews(query: string): Promise<NewsArticle[]> {
+  const all = await getFootballNews();
+  const q = query.trim().toLowerCase();
+  if (!q) return all;
+
+  return all.filter(
+    (a) =>
+      a.title.toLowerCase().includes(q) ||
+      a.summary.toLowerCase().includes(q) ||
+      a.category.toLowerCase().includes(q) ||
+      a.source.toLowerCase().includes(q)
+  );
 }
 
 export async function getArticleBySlug(
