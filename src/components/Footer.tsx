@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { Logo } from "@/components/Logo";
+import { ViewCounter } from "@/components/ViewCounter";
 
 export function Footer() {
   return (
@@ -32,11 +33,6 @@ export function Footer() {
               <li>
                 <Link href="/klasemen" className="hover:text-emerald-400 transition-colors">
                   Klasemen Liga
-                </Link>
-              </li>
-              <li>
-                <Link href="/statistik" className="hover:text-emerald-400 transition-colors">
-                  Statistik Pengunjung &amp; Monetisasi
                 </Link>
               </li>
             </ul>
@@ -75,9 +71,12 @@ export function Footer() {
           <p>
             &copy; 2026 {SITE_CONFIG.name}. Seluruh hak cipta dilindungi.
           </p>
-          <p>
-            Catatan: Kami hanya menautkan siaran resmi pemegang hak siar dan video embed legal.
-          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <ViewCounter />
+            <p>
+              Catatan: Kami hanya menautkan siaran resmi pemegang hak siar dan video embed legal.
+            </p>
+          </div>
         </div>
       </div>
     </footer>

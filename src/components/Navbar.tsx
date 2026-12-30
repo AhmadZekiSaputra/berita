@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Radio, Trophy, Newspaper, Tv, BarChart3 } from "lucide-react";
+import { Radio, Trophy, Newspaper, Tv } from "lucide-react";
 import { Logo } from "@/components/Logo";
 
 export function Navbar() {
@@ -31,14 +31,6 @@ export function Navbar() {
           >
             <Trophy className="h-4 w-4 text-amber-400" />
             <span className="hidden sm:inline">Klasemen</span>
-          </Link>
-          <Link
-            href="/statistik"
-            className="flex items-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-2 text-slate-300 hover:bg-slate-800/70 hover:text-white transition-colors"
-            title="Statistik Pengunjung & Monetisasi"
-          >
-            <BarChart3 className="h-4 w-4 text-sky-400" />
-            <span className="hidden lg:inline">Statistik</span>
           </Link>
           <Link
             href="/live#nonton-resmi"
