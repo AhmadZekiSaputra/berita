@@ -1,13 +1,16 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import Link from "next/link";
-import { Radio, Flame, Clock, ArrowRight, Trophy } from "lucide-react";
+import { Flame, Clock } from "lucide-react";
 import { getFootballNews } from "@/lib/news";
 import { getMatches, getStandings } from "@/lib/matches";
 import { SPORT_CATEGORIES } from "@/lib/site-config";
 import { MatchCard } from "@/components/MatchCard";
 import { AdSlot } from "@/components/AdSlot";
 import { AffiliateGear } from "@/components/AffiliateGear";
+import { LiveScoreTicker } from "@/components/LiveScoreTicker";
+import { BreakingTicker } from "@/components/BreakingTicker";
+import { StandingsTabs } from "@/components/StandingsTabs";
 
 function formatDateId(iso: string): string {
   try {
@@ -44,12 +47,10 @@ async function HomeContent({
     getStandings(),
   ]);
 
-  const liveMatches = matches.filter((m) => m.status === "LIVE");
   const featuredMatches = matches.slice(0, 4);
   const heroArticle = articles[0];
   const sideHeadlines = articles.slice(1, 4);
   const latestNews = articles.slice(4, 18);
-  const primaryStandings = standings[0];
 
   const todayLabel = new Date().toLocaleDateString("id-ID", {
     timeZone: "Asia/Jakarta",
@@ -60,62 +61,18 @@ async function HomeContent({
   });
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 space-y-7">
-      {/* Live Score Ticker Bar */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5 px-1">
-          <div className="flex items-center gap-2">
-            <Radio className="h-4 w-4 text-red-600 animate-pulse" />
-            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-              Skor Langsung &amp; Jadwal ({liveMatches.length} Live)
-            </span>
-            <span className="hidden sm:inline text-[11px] font-medium text-slate-500">
-              • {todayLabel}
-            </span>
-          </div>
-          <Link
-            href="/live"
-            className="text-xs font-bold text-red-600 hover:text-red-700 inline-flex items-center gap-1"
-          >
-            Semua Jadwal <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
+    <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 space-y-6">
+      {/* Breaking News Rotating Ticker */}
+      <BreakingTicker
+        items={articles.slice(0, 6).map((a) => ({
+          slug: a.slug,
+          title: a.title,
+          category: a.category,
+        }))}
+      />
 
-        {matches.length > 0 ? (
-          <div className="flex gap-3 overflow-x-auto pb-1">
-            {matches.slice(0, 10).map((m) => (
-              <Link
-                key={m.id}
-                href={`/match/${m.id}`}
-                className="min-w-[230px] shrink-0 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 hover:border-red-400 hover:bg-white transition-colors"
-              >
-                <div className="flex items-center justify-between text-[10px] font-bold mb-1.5">
-                  <span className="text-slate-500">{m.leagueCode}</span>
-                  {m.status === "LIVE" ? (
-                    <span className="text-red-600">● LIVE {m.minute}</span>
-                  ) : m.status === "FINISHED" ? (
-                    <span className="text-slate-500">FT</span>
-                  ) : (
-                    <span className="text-emerald-700">{m.kickoff}</span>
-                  )}
-                </div>
-                <div className="flex items-center justify-between text-xs font-bold text-slate-900">
-                  <span className="truncate pr-2">{m.homeTeam}</span>
-                  <span className="font-mono">{m.homeScore ?? "-"}</span>
-                </div>
-                <div className="flex items-center justify-between text-xs font-bold text-slate-900 mt-0.5">
-                  <span className="truncate pr-2">{m.awayTeam}</span>
-                  <span className="font-mono">{m.awayScore ?? "-"}</span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        ) : (
-          <p className="px-1 py-2 text-xs text-slate-500">
-            Belum ada jadwal pertandingan aktif saat ini.
-          </p>
-        )}
-      </section>
+      {/* Auto-Refresh Live Score Ticker Bar */}
+      <LiveScoreTicker initialMatches={matches} todayLabel={todayLabel} />
 
       {/* Active Category Indicator */}
       {activeCategory !== "Semua" && (
@@ -278,50 +235,7 @@ async function HomeContent({
             </div>
           </div>
 
-          {primaryStandings && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2">
-                  <Trophy className="h-4 w-4 text-amber-500" />
-                  <h3 className="text-sm font-extrabold text-slate-900">
-                    Klasemen {primaryStandings.name}
-                  </h3>
-                </div>
-                <Link
-                  href="/klasemen"
-                  className="text-xs font-bold text-red-600 hover:underline"
-                >
-                  Lengkap
-                </Link>
-              </div>
-              <table className="w-full text-xs">
-                <thead>
-                  <tr className="border-b border-slate-200 text-slate-500">
-                    <th className="py-2 text-left">#</th>
-                    <th className="py-2 text-left">Klub</th>
-                    <th className="py-2 text-center">M</th>
-                    <th className="py-2 text-right">Poin</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {primaryStandings.rows.slice(0, 6).map((row) => (
-                    <tr key={row.team} className="text-slate-800">
-                      <td className="py-2 font-mono text-slate-500">
-                        {row.pos}
-                      </td>
-                      <td className="py-2 font-semibold">{row.team}</td>
-                      <td className="py-2 text-center text-slate-500">
-                        {row.played}
-                      </td>
-                      <td className="py-2 text-right font-extrabold text-red-600">
-                        {row.points}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+          <StandingsTabs standings={standings} />
 
           <AffiliateGear />
           <AdSlot slotName="sidebar-rectangle" format="rectangle" />

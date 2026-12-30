@@ -9,12 +9,12 @@ export const SPORT_CATEGORIES = [
 ] as const;
 
 export const SITE_CONFIG = {
-  name: "GolFeed",
+  name: "ArenaSkor",
   tagline: "Portal Berita Olahraga Terkini, Live Score & Jadwal Resmi",
   description:
-    "Portal berita olahraga terlengkap yang terupdate otomatis: Sepakbola, Bulutangkis, MotoGP, Basket, serta live score, klasemen liga, dan panduan siaran resmi.",
-  domain: "https://golfeed.vercel.app",
-  email: "redaksi@golfeed.example.com",
+    "Portal berita olahraga terlengkap yang terupdate otomatis: Sepakbola, Bulutangkis, MotoGP, Basket, serta live score real-time, klasemen liga, dan panduan siaran resmi.",
+  domain: "https://arenaskor.vercel.app",
+  email: "redaksi@arenaskor.example.com",
   adsenseClient: process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "",
   rssFeeds: [
     {

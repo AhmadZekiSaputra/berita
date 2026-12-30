@@ -5,6 +5,7 @@ import { ArrowLeft, Clock, ExternalLink, Newspaper } from "lucide-react";
 import { getArticleBySlug, getFootballNews } from "@/lib/news";
 import { AdSlot } from "@/components/AdSlot";
 import { AffiliateGear } from "@/components/AffiliateGear";
+import { ShareBar } from "@/components/ShareBar";
 
 async function ArticleContent({
   params,
@@ -41,6 +42,8 @@ async function ArticleContent({
           <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
             {article.title}
           </h1>
+
+          <ShareBar title={article.title} />
         </div>
 
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">

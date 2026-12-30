@@ -20,12 +20,12 @@ interface AnalyticsStore {
 }
 
 const globalForAnalytics = globalThis as unknown as {
-  __golfeedAnalytics?: AnalyticsStore;
+  __arenaSkorAnalytics?: AnalyticsStore;
 };
 
 function getStore(): AnalyticsStore {
-  if (!globalForAnalytics.__golfeedAnalytics) {
-    globalForAnalytics.__golfeedAnalytics = {
+  if (!globalForAnalytics.__arenaSkorAnalytics) {
+    globalForAnalytics.__arenaSkorAnalytics = {
       totalViews: 0,
       dailyViews: {},
       pageCounts: {},
@@ -35,7 +35,7 @@ function getStore(): AnalyticsStore {
       recentVisits: [],
     };
   }
-  return globalForAnalytics.__golfeedAnalytics;
+  return globalForAnalytics.__arenaSkorAnalytics;
 }
 
 function getTodayKey(): string {

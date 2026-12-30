@@ -20,38 +20,31 @@ export function Logo({ showTagline = false, size = "md" }: LogoProps) {
           className="h-full w-full"
           aria-hidden="true"
         >
-          <circle
-            cx="18"
-            cy="18"
-            r="13"
+          {/* Arena Shield + Dynamic Flame/Bolt */}
+          <path
+            d="M18 3L31 8.5V17.5C31 25.2 25.4 31.6 18 33.5C10.6 31.6 5 25.2 5 17.5V8.5L18 3Z"
+            fill="#991b1b"
             stroke="#ffffff"
             strokeWidth="2.2"
-            fill="#991b1b"
-          />
-          <polygon
-            points="18,10 24,14.5 21.8,21.5 14.2,21.5 12,14.5"
-            fill="#ffffff"
           />
           <path
-            d="M18 5V10M24 14.5L29.5 12.5M21.8 21.5L25.5 27.5M14.2 21.5L10.5 27.5M12 14.5L6.5 12.5"
-            stroke="#fecaca"
-            strokeWidth="1.6"
-            strokeLinecap="round"
+            d="M18 9L24.5 24H20.8L19.5 20.5H16.5L15.2 24H11.5L18 9ZM18 14.2L17.1 17.8H18.9L18 14.2Z"
+            fill="#ffffff"
           />
-          <circle cx="29" cy="7" r="3.5" fill="#fbbf24" stroke="#ffffff" strokeWidth="1.5" />
+          <circle cx="28" cy="7" r="3.5" fill="#fbbf24" stroke="#ffffff" strokeWidth="1.4" />
         </svg>
       </div>
 
       <div className="leading-none">
         <div className="flex items-baseline gap-0.5">
           <span className="text-xl font-black tracking-tight text-slate-900">
-            Gol
+            Arena
           </span>
           <span className="text-xl font-black tracking-tight text-red-600">
-            Feed
+            Skor
           </span>
           <span className="ml-1 rounded bg-red-600 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-white">
-            SPORT
+            LIVE
           </span>
         </div>
         {showTagline && (
